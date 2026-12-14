@@ -98,18 +98,20 @@ function Index() {
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por sectores libertarios y seguidores de Javier Milei.
           </p>
-          <a href="#radio" className="mt-6 inline-block rounded-full border-2 border-foreground bg-secondary px-6 py-3 font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
-            Dale play a la radio ↓
-          </a>
-          <a href={X_URL} target="_blank" rel="noreferrer" className="ml-3 mt-6 inline-block rounded-full border-2 border-foreground bg-accent px-6 py-3 font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
-            Escuchanos en 𝕏
-          </a>
-          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="ml-3 mt-3 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
-            <Youtube className="h-5 w-5" />
-            Miranos en YouTube
-          </a>
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a href="#radio" className="rounded-full border-2 border-foreground bg-secondary px-6 py-3 text-center font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+              ▶ Dale play a la radio ↓
+            </a>
+            <a href={X_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+              Escuchanos en 𝕏
+            </a>
+            <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+              <Youtube className="h-5 w-5" />
+              Miranos en YouTube
+            </a>
+          </div>
         </div>
-        <div className="h-[420px] md:h-[560px]">
+        <div className="h-[280px] sm:h-[420px] md:h-[560px]">
           <ClientOnly fallback={<div className="grid h-full place-items-center text-9xl">🌴</div>}>
             <Suspense fallback={<div className="grid h-full place-items-center text-9xl">🌴</div>}>
               <PalmScene />
@@ -117,10 +119,6 @@ function Index() {
           </ClientOnly>
         </div>
       </section>
-
-      <div className="my-10 -rotate-2 overflow-hidden border-y-2 border-foreground bg-primary py-3 text-primary-foreground">
-        <div className="animate-marquee whitespace-nowrap font-display text-xl">{marquee.repeat(6)}</div>
-      </div>
 
       <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">
         <h2 className="font-display text-4xl md:text-6xl">Escuchá la <span className="text-secondary">radio</span></h2>
@@ -131,6 +129,10 @@ function Index() {
           </ClientOnly>
         </div>
       </section>
+
+      <div className="my-10 -rotate-2 overflow-hidden border-y-2 border-foreground bg-primary py-3 text-primary-foreground">
+        <div className="animate-marquee whitespace-nowrap font-display text-xl">{marquee.repeat(6)}</div>
+      </div>
 
       <section className="mx-auto max-w-6xl px-5 py-10 text-center">
         <h2 className="font-display text-4xl md:text-6xl">Mirá el <span className="text-primary">canal</span></h2>
