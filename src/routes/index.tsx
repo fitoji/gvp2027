@@ -2,6 +2,7 @@ import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
+import { PwaInstallButton } from "../components/PwaInstallButton";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
@@ -134,11 +135,17 @@ export function ScheduleCards() {
 function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
         <span className="font-display text-2xl">🌴 GVP2027</span>
-        <a href="#radio" className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
-          ▶ Escuchar
-        </a>
+        <div className="flex items-center gap-2">
+          <PwaInstallButton />
+          <a
+            href="#radio"
+            className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
+          >
+            ▶ Escuchar
+          </a>
+        </div>
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-6 px-5 pt-4 md:grid-cols-2">
