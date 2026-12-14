@@ -1,5 +1,6 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useRef, useState } from "react";
+import frasesRaw from "../data/frases.md.txt?raw";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
 const TurntableScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.TurntableScene })));
@@ -22,7 +23,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const marquee = "🌴 GVP2027 🌴 EN VIVO DESDE EL CONURBANO 🌴 SIN PAUTA OFICIAL (TODAVÍA) 🌴 EL ALGORITMO NOS ODIA 🌴 ";
+const baseMarquee = [
+  "GVP2027",
+  "EN VIVO DESDE EL CONURBANO",
+  "SIN PAUTA OFICIAL (TODAVÍA)",
+  "EL ALGORITMO NOS ODIA",
+];
+
+const frases = frasesRaw
+  .split("\n")
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith("#"))
+  .map((line) => line.replace(/^\d+\.\s*/, ""));
+
+const marquee = [...baseMarquee, ...frases].map((item) => `🌴 ${item} `).join("");
 
 function Index() {
   const audio = useRef<HTMLAudioElement>(null);
