@@ -1,5 +1,6 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useRef, useState } from "react";
+import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
@@ -7,6 +8,7 @@ const TurntableScene = lazy(() => import("../components/Scenes").then((m) => ({ 
 
 // Stream de prueba: reemplazar por el stream real de GVP2027.
 const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
+const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 const STREAM_URL = "https://ice1.somafm.com/groovesalad-128-mp3";
 
 export const Route = createFileRoute("/")({
@@ -53,7 +55,7 @@ function Index() {
       <audio ref={audio} preload="none" />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <span className="font-display text-2xl">🌴 GVP2027</span>
-        <button onClick={toggle} className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform active:translate-y-1">
+        <button onClick={toggle} className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
           {playing ? "⏸ Pausa" : "▶ Escuchar"}
         </button>
       </header>
@@ -70,11 +72,15 @@ function Index() {
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por sectores libertarios y seguidores de Javier Milei.
           </p>
-          <a href="#tocadiscos" className="mt-6 inline-block rounded-full border-2 border-foreground bg-secondary px-6 py-3 font-display text-secondary-foreground shadow-brutal">
+          <a href="#tocadiscos" className="mt-6 inline-block rounded-full border-2 border-foreground bg-secondary px-6 py-3 font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
             Dale play al vinilo ↓
           </a>
-          <a href={X_URL} target="_blank" rel="noreferrer" className="ml-3 mt-6 inline-block rounded-full border-2 border-foreground bg-accent px-6 py-3 font-display text-accent-foreground shadow-brutal">
+          <a href={X_URL} target="_blank" rel="noreferrer" className="ml-3 mt-6 inline-block rounded-full border-2 border-foreground bg-accent px-6 py-3 font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
             Escuchanos en 𝕏
+          </a>
+          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="ml-3 mt-3 inline-flex items-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
+            <Youtube className="h-5 w-5" />
+            Miranos en YouTube
           </a>
         </div>
         <div className="h-[420px] md:h-[560px]">
@@ -100,8 +106,23 @@ function Index() {
             </Suspense>
           </ClientOnly>
           <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-background px-3 py-1 font-display text-xs">
-            {playing ? "🔊 SONANDO" : "🔇 EN SILENCIO (COMO TU EX)"}
+            {playing ? "🔊 SONANDO" : "🔇 EN SILENCIO (COMO LOS KUKAS)"}
           </span>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-10 text-center">
+        <h2 className="font-display text-4xl md:text-6xl">Mirá el <span className="text-primary">canal</span></h2>
+        <p className="mt-3 text-muted-foreground">El Ministerio en vivo y en directo. Suscribite o hacete el que no viste nada.</p>
+        <div className="mx-auto mt-6 aspect-video max-w-4xl overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal">
+          <iframe
+            className="h-full w-full"
+            src="https://www.youtube.com/embed/videoseries?list=UU0rrq0e4CY-y1mmaHIKm1lg"
+            title="Canal de YouTube de Ministerio GVP"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
       </section>
 
