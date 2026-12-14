@@ -4,12 +4,12 @@ import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
+import { buildMarqueeText, marqueeDurationSeconds, parseFrases } from "../lib/marquee";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
 
-// Link de la transmisión de X; el embed reproduce el broadcast.
-const X_BROADCAST_URL = "https://x.com/i/broadcasts/2zkWOaggMZkYkj";
-const X_BROADCAST_ID = "2zkWOaggMZkYkj";
+// Link del post con la radio; el embed reproduce el post de X.
+const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
 const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 
 export const Route = createFileRoute("/")({
@@ -47,15 +47,11 @@ const baseMarquee = [
   "EL ALGORITMO NOS ODIA",
 ];
 
-const frases = frasesRaw
-  .split("\n")
-  .map((line) => line.trim())
-  .filter((line) => line && !line.startsWith("#"))
-  .map((line) => line.replace(/^\d+\.\s*/, ""));
+const marqueeItems = [...baseMarquee, ...parseFrases(frasesRaw)];
+const marqueeText = buildMarqueeText(marqueeItems);
+const marqueeDuration = marqueeDurationSeconds(marqueeText.length);
 
-const marquee = [...baseMarquee, ...frases].map((item) => `🌴 ${item} `).join("");
-
-export function XBroadcastEmbed() {
+export function XPostEmbed() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,7 +72,7 @@ export function XBroadcastEmbed() {
     }
 
     const script = document.createElement("script");
-    script.src = "https://platform.x.com/widgets.js";
+    script.src = "https://platform.twitter.com/widgets.js";
     script.async = true;
     script.charset = "utf-8";
     script.dataset["twitterWidgets"] = "true";
@@ -86,8 +82,8 @@ export function XBroadcastEmbed() {
 
   return (
     <div ref={ref} className="flex justify-center">
-      <blockquote className="twitter-broadcast" data-broadcast-id={X_BROADCAST_ID}>
-        <a href={X_BROADCAST_URL}>#GVP2027 RADIO en X</a>
+      <blockquote className="twitter-tweet" data-media-max-width="560">
+        <a href={X_URL}>#GVP2027 RADIO en X</a>
       </blockquote>
     </div>
   );
@@ -164,7 +160,7 @@ function Index() {
             <a href="#radio" className="rounded-full border-2 border-foreground bg-secondary px-6 py-3 text-center font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               ▶ Dale play a la radio ↓
             </a>
-            <a href={X_BROADCAST_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a href={X_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               Escuchanos en 𝕏
             </a>
             <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
@@ -187,13 +183,21 @@ function Index() {
         <p className="mt-3 text-muted-foreground">La transmisión sale directo de X. Dale play y subí el volumen.</p>
         <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6">
           <ClientOnly fallback={<p className="font-display text-muted-foreground">Cargando la radio...</p>}>
-            <XBroadcastEmbed />
+            <XPostEmbed />
           </ClientOnly>
         </div>
       </section>
 
       <div className="my-10 -rotate-2 overflow-hidden border-y-2 border-foreground bg-primary py-3 text-primary-foreground">
-        <div className="animate-marquee whitespace-nowrap font-display text-xl">{marquee.repeat(6)}</div>
+        {/* Two identical halves: translating -50% loops seamlessly through every phrase once. */}
+        <div
+          className="animate-marquee flex w-max whitespace-nowrap font-display text-xl"
+          style={{ animationDuration: `${marqueeDuration}s` }}
+          data-marquee
+        >
+          <span>{marqueeText}</span>
+          <span aria-hidden="true">{marqueeText}</span>
+        </div>
       </div>
 
       <section className="mx-auto max-w-6xl px-5 py-10 text-center">
