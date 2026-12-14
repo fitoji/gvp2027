@@ -67,6 +67,9 @@ function Index() {
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
             GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
           </p>
+          <p className="mt-4 max-w-md text-base text-muted-foreground">
+            #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por sectores libertarios y seguidores de Javier Milei.
+          </p>
           <a href="#tocadiscos" className="mt-6 inline-block rounded-full border-2 border-foreground bg-secondary px-6 py-3 font-display text-secondary-foreground shadow-brutal">
             Dale play al vinilo ↓
           </a>

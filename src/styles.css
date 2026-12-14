@@ -33,7 +33,7 @@
   --font-display: "Bungee", system-ui, sans-serif;
   --font-sans: "Space Grotesk", system-ui, sans-serif;
   --shadow-brutal: 5px 5px 0 0 var(--foreground);
-  --animate-marquee: marquee 25s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
