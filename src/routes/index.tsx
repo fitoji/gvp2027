@@ -1,15 +1,13 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
-const TurntableScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.TurntableScene })));
 
-// Stream de prueba: reemplazar por el stream real de GVP2027.
-const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
+// Link del post con la radio; el embed reproduce el broadcast de X.
+const X_URL = "https://x.com/i/broadcasts/2zkWOaggMZkYkj";
 const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
-const STREAM_URL = "https://ice1.somafm.com/groovesalad-128-mp3";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,24 +38,52 @@ const frases = frasesRaw
 
 const marquee = [...baseMarquee, ...frases].map((item) => `🌴 ${item} `).join("");
 
-function Index() {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const toggle = () => {
-    const a = audio.current;
-    if (!a) return;
-    if (playing) { a.pause(); setPlaying(false); }
-    else { a.src = STREAM_URL; a.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
-  };
+function XBroadcastEmbed() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const load = () => {
+      const twttr = (window as unknown as { twttr?: { widgets?: { load: (el?: HTMLElement | null) => void } } }).twttr;
+      twttr?.widgets?.load(ref.current);
+    };
+
+    const existing = document.querySelector('script[data-twitter-widgets="true"]') as HTMLScriptElement | null;
+    if ((window as unknown as { twttr?: { widgets?: unknown } }).twttr?.widgets) {
+      load();
+      return;
+    }
+
+    if (existing) {
+      existing.addEventListener("load", load, { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://platform.twitter.com/widgets.js";
+    script.async = true;
+    script.charset = "utf-8";
+    script.dataset["twitterWidgets"] = "true";
+    script.addEventListener("load", load, { once: true });
+    document.body.appendChild(script);
+  }, []);
 
   return (
+    <div ref={ref} className="flex justify-center">
+      <blockquote className="twitter-tweet" data-media-max-width="560">
+        <a href={X_URL}>#GVP2027 RADIO en X</a>
+      </blockquote>
+    </div>
+  );
+}
+
+function Index() {
+  return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
-      <audio ref={audio} preload="none" />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <span className="font-display text-2xl">🌴 GVP2027</span>
-        <button onClick={toggle} className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
-          {playing ? "⏸ Pausa" : "▶ Escuchar"}
-        </button>
+        <a href="#radio" className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
+          ▶ Escuchar
+        </a>
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-6 px-5 pt-4 md:grid-cols-2">
@@ -72,8 +98,8 @@ function Index() {
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por sectores libertarios y seguidores de Javier Milei.
           </p>
-          <a href="#tocadiscos" className="mt-6 inline-block rounded-full border-2 border-foreground bg-secondary px-6 py-3 font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
-            Dale play al vinilo ↓
+          <a href="#radio" className="mt-6 inline-block rounded-full border-2 border-foreground bg-secondary px-6 py-3 font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
+            Dale play a la radio ↓
           </a>
           <a href={X_URL} target="_blank" rel="noreferrer" className="ml-3 mt-6 inline-block rounded-full border-2 border-foreground bg-accent px-6 py-3 font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95">
             Escuchanos en 𝕏
@@ -96,18 +122,13 @@ function Index() {
         <div className="animate-marquee whitespace-nowrap font-display text-xl">{marquee.repeat(6)}</div>
       </div>
 
-      <section id="tocadiscos" className="mx-auto max-w-6xl px-5 py-10 text-center">
-        <h2 className="font-display text-4xl md:text-6xl">Tocá el <span className="text-secondary">tocadiscos</span></h2>
-        <p className="mt-3 text-muted-foreground">Clic para que suene. Arrastrá para girarlo. Sí, es 3D. Sí, nos costó.</p>
-        <div className="relative mx-auto mt-6 h-[420px] max-w-3xl rounded-3xl border-2 border-foreground bg-card shadow-brutal">
-          <ClientOnly fallback={null}>
-            <Suspense fallback={null}>
-              <TurntableScene playing={playing} onToggle={toggle} />
-            </Suspense>
+      <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">
+        <h2 className="font-display text-4xl md:text-6xl">Escuchá la <span className="text-secondary">radio</span></h2>
+        <p className="mt-3 text-muted-foreground">La transmisión sale directo de X. Dale play y subí el volumen.</p>
+        <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6">
+          <ClientOnly fallback={<p className="font-display text-muted-foreground">Cargando la radio...</p>}>
+            <XBroadcastEmbed />
           </ClientOnly>
-          <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-background px-3 py-1 font-display text-xs">
-            {playing ? "🔊 SONANDO" : "🔇 EN SILENCIO (COMO LOS KUKAS)"}
-          </span>
         </div>
       </section>
 
