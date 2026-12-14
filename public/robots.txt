@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://gvp2027.dev.ar/sitemap.xml
+Host: gvp2027.dev.ar

@@ -2,22 +2,38 @@ import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
+import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
 
-// Link del post con la radio; el embed reproduce el post/broadcast de X.
-const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
+// Link de la transmisión de X; el embed reproduce el broadcast.
+const X_BROADCAST_URL = "https://x.com/i/broadcasts/2zkWOaggMZkYkj";
+const X_BROADCAST_ID = "2zkWOaggMZkYkj";
 const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "GVP2027 🌴 La radio online que nadie pidió" },
-      { name: "description", content: "GVP2027, radio online argentina. Música, joda y cero seriedad las 24 hs." },
-      { property: "og:title", content: "GVP2027 🌴 Radio online" },
-      { property: "og:description", content: "Radio online argentina. Música, joda y cero seriedad las 24 hs." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "description", content: DEFAULT_DESCRIPTION },
+      { property: "og:title", content: "GVP2027 🌴 La radio online que nadie pidió" },
+      { property: "og:description", content: DEFAULT_DESCRIPTION },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: OG_IMAGE.url },
+      { property: "og:image:width", content: String(OG_IMAGE.width) },
+      { property: "og:image:height", content: String(OG_IMAGE.height) },
+      { property: "og:image:alt", content: OG_IMAGE.alt },
+      { name: "twitter:title", content: "GVP2027 🌴 La radio online que nadie pidió" },
+      { name: "twitter:description", content: DEFAULT_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE.url },
+      { name: "twitter:image:alt", content: OG_IMAGE.alt },
+    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(structuredData),
+      },
     ],
   }),
   component: Index,
@@ -38,7 +54,7 @@ const frases = frasesRaw
 
 const marquee = [...baseMarquee, ...frases].map((item) => `🌴 ${item} `).join("");
 
-function XBroadcastEmbed() {
+export function XBroadcastEmbed() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,7 +75,7 @@ function XBroadcastEmbed() {
     }
 
     const script = document.createElement("script");
-    script.src = "https://platform.twitter.com/widgets.js";
+    script.src = "https://platform.x.com/widgets.js";
     script.async = true;
     script.charset = "utf-8";
     script.dataset["twitterWidgets"] = "true";
@@ -69,10 +85,49 @@ function XBroadcastEmbed() {
 
   return (
     <div ref={ref} className="flex justify-center">
-      <blockquote className="twitter-tweet" data-media-max-width="560">
-        <a href={X_URL}>#GVP2027 RADIO en X</a>
+      <blockquote className="twitter-broadcast" data-broadcast-id={X_BROADCAST_ID}>
+        <a href={X_BROADCAST_URL}>#GVP2027 RADIO en X</a>
       </blockquote>
     </div>
+  );
+}
+
+export function ScheduleCards() {
+  return (
+    <section className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-3">
+      {[
+        {
+          icon: "☕",
+          title: "Buen día gordos GVP",
+          slot: "Todas las mañanas",
+          description: "Arrancá el día cargando con los clásicos.",
+          badge: "bg-primary text-primary-foreground",
+        },
+        {
+          icon: "🌞",
+          title: "Tardes Pioladoras",
+          slot: "De 14 a 18",
+          description: "Hits, humor y nada de productividad.",
+          badge: "bg-accent text-accent-foreground",
+        },
+        {
+          icon: "🌙",
+          title: "Modo Espiral",
+          slot: "Después de las 00",
+          description: "Para los insomnes del archipiélago.",
+          badge: "bg-secondary text-secondary-foreground",
+        },
+      ].map(({ icon, title, slot, description, badge }) => (
+        <div key={title} className="rounded-3xl border-2 border-foreground bg-card p-6 shadow-brutal odd:rotate-1 even:-rotate-1">
+          <div className={`mb-5 grid h-14 w-14 place-items-center rounded-2xl border-2 border-foreground text-3xl shadow-brutal ${badge}`}>
+            {icon}
+          </div>
+          <h3 className="font-display text-2xl">{title}</h3>
+          <p className="mt-1 font-display text-sm text-primary">{slot}</p>
+          <p className="mt-2 text-muted-foreground">{description}</p>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -102,7 +157,7 @@ function Index() {
             <a href="#radio" className="rounded-full border-2 border-foreground bg-secondary px-6 py-3 text-center font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               ▶ Dale play a la radio ↓
             </a>
-            <a href={X_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a href={X_BROADCAST_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               Escuchanos en 𝕏
             </a>
             <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
@@ -149,22 +204,23 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-3">
-        {[
-          ["📻", "Programación", "Ponele que hay grilla. Hay música todo el día y a veces alguien habla."],
-          ["🧉", "Hecho en Argentina", "Con mate, inflación y un router que se cuelga los martes."],
-          ["🤡", "Cero seriedad", "Si buscás noticias serias, te equivocaste de dial, amigo."],
-        ].map(([e, t, d]) => (
-          <div key={t} className="rounded-3xl border-2 border-foreground bg-card p-6 shadow-brutal odd:rotate-1 even:-rotate-1">
-            <div className="text-4xl">{e}</div>
-            <h3 className="mt-3 font-display text-2xl">{t}</h3>
-            <p className="mt-2 text-muted-foreground">{d}</p>
-          </div>
-        ))}
-      </section>
+      <ScheduleCards />
 
       <footer className="border-t-2 border-foreground px-5 py-8 text-center text-sm text-muted-foreground">
-        🌴 GVP2027 · Radio online argentina · Ningún derecho reservado, chorros.
+        <p>🌴</p>
+        <p>RADIO GVP2027 — todos los hits en un solo lugar</p>
+        <p className="mt-2">Hecha con amor por y para los gordos GVP 🏝️</p>
+        <p className="mt-2">
+          Código abierto en{" "}
+          <a
+            href="https://github.com/fitoji/gvp2027"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            GitHub
+          </a>
+        </p>
       </footer>
     </main>
   );
