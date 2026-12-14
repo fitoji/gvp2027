@@ -5,8 +5,8 @@ import frasesRaw from "../data/frases.md.txt?raw";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
 
-// Link del post con la radio; el embed reproduce el broadcast de X.
-const X_URL = "https://x.com/i/broadcasts/2zkWOaggMZkYkj";
+// Link del post con la radio; el embed reproduce el post/broadcast de X.
+const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
 const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 
 export const Route = createFileRoute("/")({
