@@ -18,7 +18,8 @@ export default defineConfig({
     }),
     viteReact(),
     nitro({
-      preset: "cloudflare-module",
+      // Cloudflare Workers by default; Vercel builds need the Vercel preset.
+      preset: process.env.VERCEL ? "vercel" : "cloudflare-module",
     }),
   ],
 });
