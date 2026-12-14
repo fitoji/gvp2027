@@ -2,7 +2,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Line, OrbitControls, useTexture } from "@react-three/drei";
 import { Suspense, useRef, useMemo } from "react";
 import * as THREE from "three";
-import mileiLabel from "@/assets/milei_label.png.asset.json";
+import mileiLabel from "@/assets/milei_label.png";
 
 // The tropical diorama stays independent from the radio player.
 function PalmFrond({ index }: { index: number }) {
@@ -192,7 +192,7 @@ export function PalmScene() {
 }
 
 function DiscLabel() {
-  const tex = useTexture(mileiLabel.url);
+  const tex = useTexture(mileiLabel);
   useMemo(() => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
