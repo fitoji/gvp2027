@@ -1,19 +1,19 @@
 // Single source of truth for site-wide SEO metadata.
 export const SITE_URL = "https://gvp2027.dev.ar";
-export const SITE_NAME = "GVP2027";
+export const SITE_NAME = "#GVP2027";
 export const SITE_LOCALE = "es_AR";
 export const SITE_LANG = "es-AR";
 
-export const DEFAULT_TITLE = "GVP2027 🌴 Radio online argentina";
+export const DEFAULT_TITLE = "#GVP2027 🌴 Radio online argentina";
 export const DEFAULT_DESCRIPTION =
-  "GVP2027 es la radio online argentina que nadie pidió: música, joda y cero seriedad las 24 hs. Escuchá la transmisión en vivo por 𝕏.";
+  "#GVP2027 es la radio online argentina que nadie pidió: música, joda y cero seriedad las 24 hs. Escuchá la transmisión en vivo por 𝕏.";
 
 export const OG_IMAGE = {
   // Versioned URL: social scrapers cache by URL, so bump this when the image changes.
-  url: `${SITE_URL}/og-image.png?v=2`,
+  url: `${SITE_URL}/og-image.png?v=3`,
   width: 1200,
   height: 630,
-  alt: "GVP2027 🌴 La radio que nadie pidió",
+  alt: "#GVP2027 🌴 La radio que nadie pidió",
 };
 
 export const structuredData = {

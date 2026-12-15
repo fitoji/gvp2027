@@ -196,3 +196,10 @@
 .vice h2 {
   text-shadow: 0 0 18px oklch(0.72 0.28 340 / 0.6);
 }
+
+/* Vice theme display face: Passion One gives the heavy, rounded GTA/Pricedown poster look. */
+.vice .font-display {
+  font-family: "Passion One", "Bungee", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}

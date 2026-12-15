@@ -6,35 +6,35 @@ import { THEME_STORAGE_KEY, ThemeSelector } from "../components/ThemeSelector";
 describe("ThemeSelector", () => {
   beforeEach(() => {
     localStorage.clear();
-    document.documentElement.className = "dark";
+    document.documentElement.className = "dark vice";
   });
 
-  it("starts on the classic theme and switches to vice and back", () => {
+  it("defaults to vice and switches to classic and back", () => {
     render(<ThemeSelector />);
     const classic = screen.getByRole("button", { name: /clásico/i });
     const vice = screen.getByRole("button", { name: /vice/i });
 
-    expect(classic.getAttribute("aria-pressed")).toBe("true");
-    expect(document.documentElement.classList.contains("vice")).toBe(false);
-
-    fireEvent.click(vice);
-    expect(document.documentElement.classList.contains("vice")).toBe(true);
     expect(vice.getAttribute("aria-pressed")).toBe("true");
-    expect(classic.getAttribute("aria-pressed")).toBe("false");
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("vice");
+    expect(document.documentElement.classList.contains("vice")).toBe(true);
 
     fireEvent.click(classic);
     expect(document.documentElement.classList.contains("vice")).toBe(false);
     expect(classic.getAttribute("aria-pressed")).toBe("true");
+    expect(vice.getAttribute("aria-pressed")).toBe("false");
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("classic");
+
+    fireEvent.click(vice);
+    expect(document.documentElement.classList.contains("vice")).toBe(true);
+    expect(vice.getAttribute("aria-pressed")).toBe("true");
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("vice");
   });
 
-  it("restores a stored vice theme on mount", () => {
-    localStorage.setItem(THEME_STORAGE_KEY, "vice");
+  it("restores a stored classic theme on mount", () => {
+    localStorage.setItem(THEME_STORAGE_KEY, "classic");
 
     render(<ThemeSelector />);
 
-    expect(document.documentElement.classList.contains("vice")).toBe(true);
-    expect(screen.getByRole("button", { name: /vice/i }).getAttribute("aria-pressed")).toBe("true");
+    expect(document.documentElement.classList.contains("vice")).toBe(false);
+    expect(screen.getByRole("button", { name: /clásico/i }).getAttribute("aria-pressed")).toBe("true");
   });
 });

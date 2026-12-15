@@ -11,18 +11,19 @@ function applyTheme(theme: Theme) {
 }
 
 const OPTIONS: Array<{ value: Theme; label: string; hint: string }> = [
-  { value: "classic", label: "🌴 Clásico", hint: "Tema clásico de GVP2027" },
+  { value: "classic", label: "🌴 Clásico", hint: "Tema clásico de #GVP2027" },
   { value: "vice", label: "🌆 Vice 80s", hint: "Tema Vice City: neón rosa y cyan" },
 ];
 
 export function ThemeSelector() {
-  const [theme, setTheme] = useState<Theme>("classic");
+  // Vice 80s is the default theme for new visitors; only an explicit classic choice opts out.
+  const [theme, setTheme] = useState<Theme>("vice");
 
   useEffect(() => {
-    if (localStorage.getItem(THEME_STORAGE_KEY) === "vice") {
-      setTheme("vice");
-      applyTheme("vice");
-    }
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    const next: Theme = stored === "classic" ? "classic" : "vice";
+    setTheme(next);
+    applyTheme(next);
   }, []);
 
   const select = (next: Theme) => {

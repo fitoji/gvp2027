@@ -16,16 +16,16 @@ const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GVP2027 🌴 La radio online que nadie pidió" },
+      { title: "#GVP2027 🌴 La radio online que nadie pidió" },
       { name: "description", content: DEFAULT_DESCRIPTION },
-      { property: "og:title", content: "GVP2027 🌴 La radio online que nadie pidió" },
+      { property: "og:title", content: "#GVP2027 🌴 La radio online que nadie pidió" },
       { property: "og:description", content: DEFAULT_DESCRIPTION },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: OG_IMAGE.url },
       { property: "og:image:width", content: String(OG_IMAGE.width) },
       { property: "og:image:height", content: String(OG_IMAGE.height) },
       { property: "og:image:alt", content: OG_IMAGE.alt },
-      { name: "twitter:title", content: "GVP2027 🌴 La radio online que nadie pidió" },
+      { name: "twitter:title", content: "#GVP2027 🌴 La radio online que nadie pidió" },
       { name: "twitter:description", content: DEFAULT_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE.url },
       { name: "twitter:image:alt", content: OG_IMAGE.alt },
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
 });
 
 const baseMarquee = [
-  "GVP2027",
+  "#GVP2027",
   "EN VIVO DESDE EL CONURBANO",
   "SIN PAUTA OFICIAL (TODAVÍA)",
   "EL ALGORITMO NOS ODIA",
@@ -96,7 +96,7 @@ export function ScheduleCards() {
       {[
         {
           icon: "☕",
-          title: "Buen día gordos GVP",
+          title: "Buen día gordos #GVP",
           slot: "Todas las mañanas",
           description: "Arrancá el día cargando con los clásicos.",
           badge: "bg-primary text-primary-foreground",
@@ -133,7 +133,7 @@ function Index() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
-        <span className="font-display text-2xl">🌴 GVP2027</span>
+        <span className="font-display text-2xl">🌴 #GVP2027</span>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <ThemeSelector />
           <PwaInstallButton />
@@ -153,7 +153,7 @@ function Index() {
             LA RADIO <span className="text-primary">QUE NADIE</span> PIDIÓ
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
-            GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
+            #GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
           </p>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por sectores libertarios y seguidores de Javier Milei.
@@ -209,7 +209,7 @@ function Index() {
           <iframe
             className="h-full w-full"
             src="https://www.youtube.com/embed/videoseries?list=UU0rrq0e4CY-y1mmaHIKm1lg"
-            title="Canal de YouTube de Ministerio GVP"
+            title="Canal de YouTube de Ministerio #GVP"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
@@ -221,8 +221,8 @@ function Index() {
 
       <footer className="border-t-2 border-foreground px-5 py-8 text-center text-sm text-muted-foreground">
         <p>🌴</p>
-        <p>RADIO GVP2027 — todos los hits en un solo lugar</p>
-        <p className="mt-2">Hecha con amor por y para los gordos GVP 🏝️</p>
+        <p>RADIO #GVP2027 — todos los hits en un solo lugar</p>
+        <p className="mt-2">Hecha con amor por y para los gordos #GVP 🏝️</p>
         <p className="mt-2">
           Código abierto en{" "}
           <a

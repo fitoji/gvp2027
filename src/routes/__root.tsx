@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: DEFAULT_TITLE },
       { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { name: "theme-color", content: "#140725" },
+      { name: "theme-color", content: "#11022b" },
       { name: "application-name", content: SITE_NAME },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -123,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "dns-prefetch", href: "https://platform.x.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bungee&family=Passion+One:wght@700;900&family=Space+Grotesk:wght@400;600&display=swap",
       },
     ],
   }),
@@ -135,14 +135,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className="dark">
+    <html lang="es" className="dark vice">
       <head>
         <HeadContent />
-        {/* Applies the stored theme before first paint to avoid a flash of the classic theme. */}
+        {/* Opts out of the default Vice theme before first paint when classic was chosen. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("gvp2027-theme")==="vice")document.documentElement.classList.add("vice")}catch(e){}',
+              'try{if(localStorage.getItem("gvp2027-theme")==="classic")document.documentElement.classList.remove("vice")}catch(e){}',
           }}
         />
       </head>

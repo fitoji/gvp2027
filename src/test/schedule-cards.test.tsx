@@ -8,7 +8,7 @@ describe("Schedule cards", () => {
     render(<ScheduleCards />);
 
     const cards = [
-      ["Buen día gordos GVP", "Todas las mañanas", "Arrancá el día cargando con los clásicos.", "☕"],
+      ["Buen día gordos #GVP", "Todas las mañanas", "Arrancá el día cargando con los clásicos.", "☕"],
       ["Tardes Pioladoras", "De 14 a 18", "Hits, humor y nada de productividad.", "🌞"],
       ["Modo Espiral", "Después de las 00", "Para los insomnes del archipiélago.", "🌙"],
     ];
