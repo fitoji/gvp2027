@@ -9,10 +9,11 @@ export const DEFAULT_DESCRIPTION =
   "GVP2027 es la radio online argentina que nadie pidió: música, joda y cero seriedad las 24 hs. Escuchá la transmisión en vivo por 𝕏.";
 
 export const OG_IMAGE = {
-  url: `${SITE_URL}/og-image.png`,
+  // Versioned URL: social scrapers cache by URL, so bump this when the image changes.
+  url: `${SITE_URL}/og-image.png?v=2`,
   width: 1200,
   height: 630,
-  alt: "GVP2027 — La radio que nadie pidió",
+  alt: "GVP2027 🌴 La radio que nadie pidió",
 };
 
 export const structuredData = {
