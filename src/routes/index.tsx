@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
+import { ThemeSelector } from "../components/ThemeSelector";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
 import { buildMarqueeText, marqueeDurationSeconds, parseFrases } from "../lib/marquee";
 
@@ -133,7 +134,8 @@ function Index() {
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
         <span className="font-display text-2xl">🌴 GVP2027</span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <ThemeSelector />
           <PwaInstallButton />
           <a
             href="#radio"

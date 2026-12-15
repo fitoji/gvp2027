@@ -138,6 +138,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es" className="dark">
       <head>
         <HeadContent />
+        {/* Applies the stored theme before first paint to avoid a flash of the classic theme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("gvp2027-theme")==="vice")document.documentElement.classList.add("vice")}catch(e){}',
+          }}
+        />
       </head>
       <body>
         {children}
