@@ -4,6 +4,7 @@ import { Youtube } from "lucide-react";
 import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
+import { LiveBadge } from "../components/LiveBadge";
 import { ThemeSelector } from "../components/ThemeSelector";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
 import { buildMarqueeText, marqueeDurationSeconds, parseFrases } from "../lib/marquee";
@@ -150,7 +151,7 @@ function Index() {
 
       <section className="mx-auto grid max-w-6xl items-center gap-6 px-5 pt-4 md:grid-cols-2">
         <div>
-          <p className="inline-block -rotate-2 bg-accent px-3 py-1 font-display text-sm text-accent-foreground">● AL AIRE · 24/7</p>
+          <LiveBadge />
           <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl">
             LA RADIO <span className="text-primary">QUE NADIE</span> PIDIÓ
           </h1>
