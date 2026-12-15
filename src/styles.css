@@ -203,3 +203,111 @@
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
+
+/* Animated beach backdrop: fixed behind the page, decorative and out of the a11y tree. */
+:root { --beach-in-oklab: ; }
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root { --beach-in-oklab: in oklab; }
+}
+
+.beach-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.7;
+  --beach-sky-top: oklch(0.9 0.05 230);
+  --beach-sky-bottom: oklch(0.94 0.09 95);
+  --beach-sea-top: oklch(0.8 0.1 212);
+  --beach-sea-bottom: oklch(0.62 0.12 232);
+  --beach-foam: oklch(0.99 0.02 190 / 0.6);
+  --beach-sun: oklch(0.9 0.16 82 / 0.5);
+  --beach-palm: oklch(0.42 0.1 158 / 0.5);
+  --beach-scrim: oklch(1 0 0 / 0.35);
+}
+.dark .beach-backdrop,
+.vice .beach-backdrop {
+  opacity: 0.8;
+  --beach-sky-top: oklch(0.22 0.08 292);
+  --beach-sky-bottom: oklch(0.45 0.16 25);
+  --beach-sea-top: oklch(0.4 0.13 222);
+  --beach-sea-bottom: oklch(0.18 0.08 278);
+  --beach-foam: oklch(0.88 0.12 195 / 0.5);
+  --beach-sun: oklch(0.95 0.14 85 / 0.45);
+  --beach-palm: oklch(0.76 0.13 162 / 0.45);
+  --beach-scrim: oklch(0.16 0.06 295 / 0.28);
+}
+
+.beach-sky {
+  position: absolute;
+  inset: 0 0 46% 0;
+  background: linear-gradient(to bottom var(--beach-in-oklab), var(--beach-sky-top), var(--beach-sky-bottom));
+}
+.beach-sun {
+  position: absolute;
+  left: 50%;
+  top: 31%;
+  width: min(42vmin, 420px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--beach-sun), transparent 70%);
+  animation: beach-sun-breathe 12s ease-in-out infinite alternate;
+}
+.beach-sea {
+  position: absolute;
+  inset: 54% 0 0 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom var(--beach-in-oklab), var(--beach-sea-top), var(--beach-sea-bottom));
+  box-shadow: inset 0 2px 0 oklch(1 0 0 / 0.3);
+}
+.beach-wave {
+  position: absolute;
+  left: -60%;
+  width: 220%;
+  height: 1%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent 10%, var(--beach-foam) 45%, transparent 80%);
+  animation: beach-wave-drift 16s ease-in-out infinite alternate;
+}
+.beach-wave--a { top: 12%; }
+.beach-wave--b { top: 38%; animation-duration: 21s; animation-delay: -6s; opacity: 0.7; }
+.beach-wave--c { top: 66%; animation-duration: 27s; animation-delay: -12s; opacity: 0.45; }
+.beach-palm {
+  position: absolute;
+  bottom: -6%;
+  width: min(17vw, 210px);
+  height: auto;
+  color: var(--beach-palm);
+  transform-origin: 50% 100%;
+  animation: beach-sway 12s ease-in-out infinite alternate;
+}
+.beach-palm--left { left: -2%; }
+.beach-palm--right {
+  right: -3%;
+  width: min(15vw, 180px);
+  animation-duration: 15s;
+  animation-delay: -7s;
+}
+@media (max-width: 640px) {
+  .beach-palm { width: 26vw; bottom: -4%; }
+  .beach-palm--right { width: 23vw; }
+}
+.beach-scrim { position: absolute; inset: 0; background: var(--beach-scrim); }
+
+@keyframes beach-sun-breathe {
+  from { opacity: 0.75; scale: 0.96; }
+  to { opacity: 1; scale: 1.04; }
+}
+@keyframes beach-wave-drift {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(10%); }
+}
+@keyframes beach-sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beach-sun, .beach-wave, .beach-palm { animation: none; }
+}
