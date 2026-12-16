@@ -225,7 +225,7 @@ function Index() {
       <footer className="border-t-2 border-foreground px-5 py-8 text-center text-sm text-muted-foreground">
         <p>🌴</p>
         <p>RADIO #GVP2027 — todos los hits en un solo lugar</p>
-        <p className="mt-2">Hecha con amor por y para los gordos #GVP 🏝️</p>
+        <p className="mt-2">Hecha por y para gordos #GVP 🏝️</p>
         <p className="mt-2">
           Código abierto en{" "}
           <a
