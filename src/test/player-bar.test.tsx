@@ -25,6 +25,12 @@ describe("Player bar", () => {
     radio.setVolume.mockClear();
   });
 
+  it("shows the station tagline", () => {
+    render(<PlayerBar />);
+
+    expect(screen.getByText("RADIO GVP2027 — la radio de la piolación")).toBeInTheDocument();
+  });
+
   it("starts the radio from the play button", () => {
     render(<PlayerBar />);
 

@@ -30,7 +30,7 @@ export function PlayerBar() {
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-sm">RADIO GVP2027 — todos los hits en un solo lugar</p>
+          <p className="truncate font-display text-sm">RADIO GVP2027 — la radio de la piolación</p>
           <p className="mt-0.5 truncate text-xs text-muted-foreground" aria-live="polite">
             {error ? (
               <span className="text-destructive">{error}</span>
