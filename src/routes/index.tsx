@@ -153,7 +153,7 @@ function Index() {
         <div>
           <LiveBadge />
           <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl">
-            LA RADIO <span className="text-primary">QUE NADIE</span> PIDIÓ
+            LA RADIO <span className="whitespace-nowrap text-primary">DE LA</span> PIOLACIÓN
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
             #GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
