@@ -12,6 +12,7 @@ import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { useServiceWorker } from "../hooks/use-service-worker";
+import { PlayerBar } from "../components/PlayerBar";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -161,7 +162,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="pb-20">
+        <Outlet />
+      </div>
+      <PlayerBar />
     </QueryClientProvider>
   );
 }
