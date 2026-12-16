@@ -6,6 +6,7 @@ import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
 import { LiveBadge } from "../components/LiveBadge";
 import { MarqueeBand } from "../components/MarqueeBand";
+import { ScreenshotCarousel } from "../components/ScreenshotCarousel";
 import { ThemeSelector } from "../components/ThemeSelector";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
 import { buildMarqueeText, marqueeDurationSeconds, parseFrases, splitMarqueeItems } from "../lib/marquee";
@@ -215,6 +216,8 @@ function Index() {
           />
         </div>
       </section>
+
+      <ScreenshotCarousel />
 
       <ScheduleCards />
 
