@@ -1,7 +1,7 @@
 import raw from "@/data/frases.md.txt?raw";
 import { describe, expect, it } from "vitest";
 
-import { buildMarqueeText, marqueeDurationSeconds, parseFrases } from "@/lib/marquee";
+import { buildMarqueeText, marqueeDurationSeconds, parseFrases, splitMarqueeItems } from "@/lib/marquee";
 
 describe("marquee", () => {
   it("parses every phrase, dropping the header and list numbering", () => {
@@ -21,6 +21,14 @@ describe("marquee", () => {
       const occurrences = text.split(`🌴 ${item} `).length - 1;
       expect(occurrences).toBe(1);
     }
+  });
+
+  it("splits the items into two balanced halves with no loss or overlap", () => {
+    const items = ["GVP2027", ...parseFrases(raw)];
+    const [first, second] = splitMarqueeItems(items);
+
+    expect([...first, ...second]).toEqual(items);
+    expect(Math.abs(first.length - second.length)).toBeLessThanOrEqual(1);
   });
 
   it("scales the animation duration with the track length", () => {

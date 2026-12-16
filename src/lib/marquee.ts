@@ -24,3 +24,9 @@ export function buildMarqueeText(items: string[]): string {
 export function marqueeDurationSeconds(textLength: number): number {
   return Math.max(20, Math.round(textLength / CHARS_PER_SECOND));
 }
+
+/** Split the phrases into two contiguous, balanced tracks so each one shows a different half. */
+export function splitMarqueeItems<T>(items: T[]): [T[], T[]] {
+  const middle = Math.ceil(items.length / 2);
+  return [items.slice(0, middle), items.slice(middle)];
+}

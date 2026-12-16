@@ -34,6 +34,7 @@
   --font-sans: "Space Grotesk", system-ui, sans-serif;
   --shadow-brutal: 5px 5px 0 0 var(--foreground);
   --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 40s linear infinite;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -147,7 +148,8 @@
 }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .animate-marquee { animation: none; } }
+@keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .animate-marquee, .animate-marquee-reverse { animation: none; } }
 
 /*
  * Vice 80s theme: Miami / Vice City palette. Applied by adding the `vice` class to

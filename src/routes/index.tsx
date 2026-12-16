@@ -5,9 +5,10 @@ import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
 import { LiveBadge } from "../components/LiveBadge";
+import { MarqueeBand } from "../components/MarqueeBand";
 import { ThemeSelector } from "../components/ThemeSelector";
 import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
-import { buildMarqueeText, marqueeDurationSeconds, parseFrases } from "../lib/marquee";
+import { buildMarqueeText, marqueeDurationSeconds, parseFrases, splitMarqueeItems } from "../lib/marquee";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
 
@@ -50,9 +51,11 @@ const baseMarquee = [
   "EL ALGORITMO NOS ODIA",
 ];
 
-const marqueeItems = [...baseMarquee, ...parseFrases(frasesRaw)];
-const marqueeText = buildMarqueeText(marqueeItems);
-const marqueeDuration = marqueeDurationSeconds(marqueeText.length);
+const [firstHalf, secondHalf] = splitMarqueeItems([...baseMarquee, ...parseFrases(frasesRaw)]);
+const firstMarqueeText = buildMarqueeText(firstHalf);
+const firstMarqueeDuration = marqueeDurationSeconds(firstMarqueeText.length);
+const secondMarqueeText = buildMarqueeText(secondHalf);
+const secondMarqueeDuration = marqueeDurationSeconds(secondMarqueeText.length);
 
 export function XPostEmbed() {
   const ref = useRef<HTMLDivElement>(null);
@@ -193,16 +196,9 @@ function Index() {
         </div>
       </section>
 
-      <div className="my-10 -rotate-2 overflow-hidden border-y-2 border-foreground bg-primary py-3 text-primary-foreground">
-        {/* Two identical halves: translating -50% loops seamlessly through every phrase once. */}
-        <div
-          className="animate-marquee flex w-max whitespace-nowrap font-display text-xl"
-          style={{ animationDuration: `${marqueeDuration}s` }}
-          data-marquee
-        >
-          <span>{marqueeText}</span>
-          <span aria-hidden="true">{marqueeText}</span>
-        </div>
+      <div className="my-10 flex flex-col gap-6" data-marquees>
+        <MarqueeBand text={firstMarqueeText} duration={firstMarqueeDuration} />
+        <MarqueeBand text={secondMarqueeText} duration={secondMarqueeDuration} direction="reverse" />
       </div>
 
       <section className="mx-auto max-w-6xl px-5 py-10 text-center">
