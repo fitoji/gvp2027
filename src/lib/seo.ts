@@ -10,10 +10,11 @@ export const DEFAULT_DESCRIPTION =
 
 export const OG_IMAGE = {
   // Versioned URL: social scrapers cache by URL, so bump this when the image changes.
-  url: `${SITE_URL}/og-image.png?v=3`,
+  // X also caches the page scrape: share a fresh URL (e.g. /?x=1) to force a re-scrape.
+  url: `${SITE_URL}/og-image.png?v=4`,
   width: 1200,
   height: 630,
-  alt: "#GVP2027 🌴 La radio que nadie pidió",
+  alt: "#GVP2027 🌴 La radio de la piolación",
 };
 
 export const structuredData = {
