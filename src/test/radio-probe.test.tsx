@@ -7,7 +7,15 @@ let playGate: Promise<void> | null = null;
 let audios: FakeAudio[] = [];
 
 class FakeAudio extends EventTarget {
-  src = "";
+  attempted: string[] = [];
+  private currentSrc = "";
+  get src() {
+    return this.currentSrc;
+  }
+  set src(value: string) {
+    this.currentSrc = value;
+    if (value) this.attempted.push(value);
+  }
   volume = 1;
   crossOrigin = "";
   preload = "";
@@ -19,8 +27,13 @@ class FakeAudio extends EventTarget {
   canPlayType() {
     return canPlayNative ? "probably" : "";
   }
+  removeAttribute(name: string) {
+    if (name === "src") this.currentSrc = "";
+  }
+  load() {}
   async play() {
     this.playCalls++;
+    if (this.src.includes("bad")) throw new Error("bad source");
     if (playGate) await playGate;
     this.dispatchEvent(new Event("playing"));
   }
@@ -117,6 +130,43 @@ describe("radio probes", () => {
     });
     expect(result.current.status).toBe("error");
     expect(result.current.error).toBe("Se cayó la señal. Tocá play de nuevo.");
+  });
+
+  it("P6 tries the URLs in order and plays the first that works", async () => {
+    const radio = await load();
+    canPlayNative = true;
+    const { result } = renderHook(() => radio.useRadio());
+
+    await expect(radio.playRadio(["bad-first", "good-second"])).resolves.toBe(true);
+
+    expect(audios[0]!.attempted).toEqual(["bad-first", "good-second"]);
+    expect(result.current.status).toBe("playing");
+    expect(result.current.error).toBeNull();
+  });
+
+  it("P7 reports the last error when every URL fails", async () => {
+    const radio = await load();
+    canPlayNative = true;
+    const { result } = renderHook(() => radio.useRadio());
+
+    await expect(radio.playRadio(["bad-1", "bad-2"])).resolves.toBe(false);
+
+    expect(audios[0]!.attempted).toEqual(["bad-1", "bad-2"]);
+    expect(result.current.status).toBe("error");
+    expect(result.current.error).toBe("bad source");
+  });
+
+  it("P8 parses a comma-separated URL list, falling back to the default", async () => {
+    const { parseStreamUrls } = await load();
+
+    expect(parseStreamUrls(" https://a.test , ,https://b.test ")).toEqual([
+      "https://a.test",
+      "https://b.test",
+    ]);
+    expect(parseStreamUrls("")).toEqual([
+      "https://hwdyqwtbrixymenbhaga.supabase.co/functions/v1/radio-proxy",
+    ]);
+    expect(parseStreamUrls(undefined)).toEqual(parseStreamUrls(""));
   });
 
   it("P5 playRadio resolves true on success and false on failure", async () => {

@@ -9,9 +9,20 @@ interface RadioState {
   started: boolean;
 }
 
-const STREAM_URL =
-  (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_RADIO_STREAM_URL ??
-  "https://hwdyqwtbrixymenbhaga.supabase.co/functions/v1/radio-proxy";
+const DEFAULT_STREAM_URL = "https://hwdyqwtbrixymenbhaga.supabase.co/functions/v1/radio-proxy";
+const STREAM_LOST_MESSAGE = "Se cayó la señal. Tocá play de nuevo.";
+
+export function parseStreamUrls(raw: string | undefined): string[] {
+  const urls = (raw ?? "")
+    .split(",")
+    .map((url) => url.trim())
+    .filter(Boolean);
+  return urls.length > 0 ? urls : [DEFAULT_STREAM_URL];
+}
+
+const env = (import.meta as { env?: Record<string, string | undefined> }).env;
+// Comma-separated list, tried in order; the first URL that starts playing wins.
+const STREAM_URLS = parseStreamUrls(env?.["VITE_RADIO_STREAM_URLS"] ?? env?.["VITE_RADIO_STREAM_URL"]);
 
 let state: RadioState = {
   status: "idle",
@@ -29,6 +40,10 @@ let audioEl: HTMLAudioElement | null = null;
 let hls: HlsHandle | null = null;
 // A pause while `play()` is still pending must cancel that in-flight attempt.
 let cancelled = false;
+// While a URL is being tried, its errors belong to that attempt, not to the UI.
+let attempting = false;
+// Rejects the URL currently being tried when HLS reports a fatal error.
+let failAttempt: ((err: Error) => void) | null = null;
 
 const listeners = new Set<() => void>();
 
@@ -57,18 +72,18 @@ function getAudio(): HTMLAudioElement {
     if (state.status === "playing") setState({ status: "idle" });
   });
   audioEl.addEventListener("error", () => {
-    if (state.started) {
-      setState({ status: "error", error: "Se cayó la señal. Tocá play de nuevo." });
+    if (state.started && !attempting) {
+      setState({ status: "error", error: STREAM_LOST_MESSAGE });
     }
   });
   return audioEl;
 }
 
-async function attachStream() {
+async function attachStream(url: string) {
   const audio = getAudio();
 
   if (audio.canPlayType("application/vnd.apple.mpegurl")) {
-    audio.src = STREAM_URL;
+    audio.src = url;
   } else {
     const Hls = (await import("hls.js")).default;
     if (!Hls.isSupported()) {
@@ -77,39 +92,67 @@ async function attachStream() {
     hls?.destroy();
     const instance = new Hls({ enableWorker: true, lowLatencyMode: false });
     instance.on(Hls.Events.ERROR, (_event: unknown, data: { fatal?: boolean }) => {
-      if (data.fatal && !cancelled) {
-        setState({ status: "error", error: "Se cayó la señal. Tocá play de nuevo." });
-      }
+      if (!data.fatal || cancelled) return;
+      if (failAttempt) failAttempt(new Error(STREAM_LOST_MESSAGE));
+      else setState({ status: "error", error: STREAM_LOST_MESSAGE });
     });
-    instance.loadSource(STREAM_URL);
+    instance.loadSource(url);
     instance.attachMedia(audio);
     hls = instance as unknown as HlsHandle;
   }
 }
 
-export async function playRadio(): Promise<boolean> {
+function teardown(audio: HTMLAudioElement) {
+  hls?.destroy();
+  hls = null;
+  audio.removeAttribute("src");
+  audio.load();
+}
+
+// Resolves once the audio starts; rejects if this URL fails before that.
+async function tryStream(audio: HTMLAudioElement, url: string) {
+  const failed = new Promise<never>((_, reject) => {
+    failAttempt = reject;
+  });
+  failed.catch(() => {});
+  try {
+    await attachStream(url);
+    await Promise.race([audio.play(), failed]);
+  } finally {
+    failAttempt = null;
+  }
+}
+
+export async function playRadio(urls: string[] = STREAM_URLS): Promise<boolean> {
   if (state.status === "loading") return true;
   cancelled = false;
   const audio = getAudio();
   setState({ status: "loading", started: true, error: null });
+  attempting = true;
+  let lastError: unknown = null;
   try {
-    if (!audio.src && !hls) {
-      await attachStream();
+    for (const url of urls) {
+      if (cancelled) return false;
+      try {
+        await tryStream(audio, url);
+        if (cancelled) {
+          audio.pause();
+          return false;
+        }
+        return true;
+      } catch (err) {
+        if (cancelled) return false;
+        lastError = err;
+        teardown(audio);
+      }
     }
-    if (cancelled) return false;
-    await audio.play();
-    if (cancelled) {
-      audio.pause();
-      return false;
-    }
-    return true;
-  } catch (err) {
-    if (cancelled) return false;
     setState({
       status: "error",
-      error: err instanceof Error ? err.message : "No se pudo conectar a la radio.",
+      error: lastError instanceof Error ? lastError.message : "No se pudo conectar a la radio.",
     });
     return false;
+  } finally {
+    attempting = false;
   }
 }
 
