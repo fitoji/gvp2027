@@ -179,6 +179,49 @@
   --ring: oklch(0.85 0.15 200);
 }
 
+/*
+ * Classic theme: sunny daytime beach. Applied by adding the `classic` class to
+ * <html> (see src/components/ThemeSelector.tsx). Declared after `.dark` and `.vice`
+ * so it wins on the same element and stops inheriting the dark palette.
+ */
+.classic {
+  color-scheme: light;
+  --background: oklch(0.97 0.03 95);
+  --foreground: oklch(0.24 0.06 245);
+  --card: oklch(0.99 0.015 95);
+  --card-foreground: oklch(0.24 0.06 245);
+  --popover: oklch(0.99 0.015 95);
+  --popover-foreground: oklch(0.24 0.06 245);
+  --primary: oklch(0.48 0.13 215);
+  --primary-foreground: oklch(0.99 0.01 95);
+  --secondary: oklch(0.72 0.17 55);
+  --secondary-foreground: oklch(0.22 0.05 245);
+  --muted: oklch(0.92 0.03 195);
+  --muted-foreground: oklch(0.42 0.05 240);
+  --accent: oklch(0.88 0.16 90);
+  --accent-foreground: oklch(0.24 0.06 245);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.99 0.01 95);
+  --border: oklch(0.24 0.06 245);
+  --input: oklch(0.85 0.04 220);
+  --ring: oklch(0.48 0.13 215);
+}
+
+/* Midday sun glow up top + turquoise sea haze at the bottom. */
+.classic .bg-background {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(900px 520px at 82% -6%, oklch(0.94 0.17 92 / 0.55), transparent 68%),
+    radial-gradient(1100px 560px at 50% 112%, oklch(0.8 0.12 195 / 0.35), transparent 72%),
+    linear-gradient(180deg, oklch(0.98 0.025 95), oklch(0.94 0.04 200));
+  background-attachment: fixed;
+}
+
+.classic ::selection {
+  background: oklch(0.88 0.16 90);
+  color: oklch(0.24 0.06 245);
+}
+
 /* Sunset horizon + cyan glow behind the whole page. */
 .vice .bg-background {
   background-color: var(--background);
@@ -228,7 +271,6 @@
   --beach-palm: oklch(0.42 0.1 158 / 0.5);
   --beach-scrim: oklch(1 0 0 / 0.35);
 }
-.dark .beach-backdrop,
 .vice .beach-backdrop {
   opacity: 0.8;
   --beach-sky-top: oklch(0.22 0.08 292);
@@ -239,6 +281,23 @@
   --beach-sun: oklch(0.95 0.14 85 / 0.45);
   --beach-palm: oklch(0.76 0.13 162 / 0.45);
   --beach-scrim: oklch(0.16 0.06 295 / 0.28);
+}
+
+/* Classic backdrop: clear blue sky, bright sun, turquoise sea, green palms. */
+.classic .beach-backdrop {
+  opacity: 1;
+  --beach-sky-top: oklch(0.78 0.13 228);
+  --beach-sky-bottom: oklch(0.94 0.09 96);
+  --beach-sea-top: oklch(0.84 0.11 195);
+  --beach-sea-bottom: oklch(0.68 0.12 220);
+  --beach-foam: oklch(0.99 0.02 200 / 0.85);
+  --beach-sun: oklch(0.95 0.19 92 / 0.95);
+  --beach-palm: oklch(0.44 0.13 152 / 0.9);
+  --beach-scrim: oklch(0.99 0.02 95 / 0.45);
+}
+
+.classic .beach-sun {
+  box-shadow: 0 0 110px 55px oklch(0.94 0.17 90 / 0.42);
 }
 
 .beach-sky {

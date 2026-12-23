@@ -5,9 +5,12 @@ export const THEME_STORAGE_KEY = "gvp2027-theme";
 type Theme = "classic" | "vice";
 
 const VICE_CLASS = "vice";
+const CLASSIC_CLASS = "classic";
 
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle(VICE_CLASS, theme === "vice");
+  const root = document.documentElement.classList;
+  root.toggle(VICE_CLASS, theme === "vice");
+  root.toggle(CLASSIC_CLASS, theme === "classic");
 }
 
 const OPTIONS: Array<{ value: Theme; label: string; hint: string }> = [

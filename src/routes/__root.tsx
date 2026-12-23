@@ -140,11 +140,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="es" className="dark vice">
       <head>
         <HeadContent />
-        {/* Opts out of the default Vice theme before first paint when classic was chosen. */}
+        {/* Applies the stored Classic theme before first paint instead of the default Vice one. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("gvp2027-theme")==="classic")document.documentElement.classList.remove("vice")}catch(e){}',
+              'try{if(localStorage.getItem("gvp2027-theme")==="classic"){document.documentElement.classList.remove("vice");document.documentElement.classList.add("classic")}}catch(e){}',
           }}
         />
       </head>
