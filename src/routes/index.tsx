@@ -1,5 +1,5 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useRef, type MouseEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Youtube } from "lucide-react";
 import { playRadio } from "../lib/radio";
 import { scrollToSection } from "../lib/section-transition";
@@ -202,22 +202,33 @@ export function YoutubeChannels() {
 }
 
 function Index() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <main className="isolate min-h-screen overflow-x-hidden bg-background text-foreground">
+    <main className="isolate min-h-screen overflow-x-clip bg-background text-foreground">
       <SectionTransitions />
       <BeachBackdrop />
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
-        <span className="font-display text-2xl">🌴 #GVP2027</span>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <ThemeSelector />
-          <PwaInstallButton />
-          <a
-            href="#radio"
-            onClick={handleHeaderListen}
-            className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
-          >
-            ▶ Escuchar
-          </a>
+      <header className={`site-header sticky top-0 z-40 ${scrolled ? "is-scrolled" : ""}`}>
+        <div className="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
+          <span className="site-logo font-display text-2xl">🌴 #GVP2027</span>
+          <div className="site-header-actions flex flex-wrap items-center justify-end gap-2">
+            <ThemeSelector />
+            <PwaInstallButton />
+            <a
+              href="#radio"
+              onClick={handleHeaderListen}
+              className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
+            >
+              ▶ Escuchar
+            </a>
+          </div>
         </div>
       </header>
 

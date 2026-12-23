@@ -147,6 +147,100 @@
   }
 }
 
+/* Sticky header: clear at the top, fades in its backdrop and rule once the page scrolls. */
+.site-header {
+  position: sticky;
+  background-color: transparent;
+  transition:
+    background-color 260ms ease,
+    backdrop-filter 260ms ease;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--color-foreground);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+.site-header.is-scrolled {
+  background-color: color-mix(in oklab, var(--background) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+.site-header.is-scrolled::after {
+  opacity: 1;
+}
+
+/* Shrink on scroll: shorter bar with a smaller logo, controls and icons. */
+.site-header-inner,
+.site-logo,
+.site-header-actions,
+.site-header-actions button,
+.site-header-actions a,
+.site-header-actions svg {
+  transition-duration: 260ms;
+  transition-timing-function: ease;
+}
+.site-header-inner {
+  transition-property: padding-block;
+}
+.site-logo {
+  transition-property: font-size;
+}
+.site-header-actions {
+  transition-property: gap;
+}
+.site-header-actions button,
+.site-header-actions a {
+  transition-property: padding, font-size, line-height;
+}
+.site-header-actions svg {
+  transition-property: width, height;
+}
+
+.site-header.is-scrolled .site-header-inner {
+  padding-block: 0.45rem;
+}
+.site-header.is-scrolled .site-logo {
+  font-size: 1.1rem;
+}
+.site-header.is-scrolled .site-header-actions {
+  gap: 0.4rem;
+}
+.site-header.is-scrolled .site-header-actions [role="group"] {
+  padding: 0.15rem;
+}
+.site-header.is-scrolled .site-header-actions button,
+.site-header.is-scrolled .site-header-actions a {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1rem;
+}
+.site-header.is-scrolled .site-header-actions svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header::after,
+  .site-header-inner,
+  .site-logo,
+  .site-header-actions,
+  .site-header-actions button,
+  .site-header-actions a,
+  .site-header-actions svg {
+    transition: none;
+  }
+}
+
+/* Anchor jumps stop below the sticky header instead of hiding the section heading. */
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .animate-marquee, .animate-marquee-reverse { animation: none; } }
