@@ -11,7 +11,7 @@ import { LiveBadge } from "../components/LiveBadge";
 import { MarqueeBand } from "../components/MarqueeBand";
 import { ScreenshotCarousel } from "../components/ScreenshotCarousel";
 import { ThemeSelector } from "../components/ThemeSelector";
-import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
 import { buildMarqueeText, marqueeDurationSeconds, parseFrases, splitMarqueeItems } from "../lib/marquee";
 
 const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
@@ -25,16 +25,16 @@ const X_BROADCAST_URL = "https://x.com/i/broadcasts/2nQbgroOEpLPOp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "#GVP2027 🏝️ La radio online que nadie pidió" },
+      { title: DEFAULT_TITLE },
       { name: "description", content: DEFAULT_DESCRIPTION },
-      { property: "og:title", content: "#GVP2027 🏝️ La radio online que nadie pidió" },
+      { property: "og:title", content: DEFAULT_TITLE },
       { property: "og:description", content: DEFAULT_DESCRIPTION },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: OG_IMAGE.url },
       { property: "og:image:width", content: String(OG_IMAGE.width) },
       { property: "og:image:height", content: String(OG_IMAGE.height) },
       { property: "og:image:alt", content: OG_IMAGE.alt },
-      { name: "twitter:title", content: "#GVP2027 🏝️ La radio online que nadie pidió" },
+      { name: "twitter:title", content: DEFAULT_TITLE },
       { name: "twitter:description", content: DEFAULT_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE.url },
       { name: "twitter:image:alt", content: OG_IMAGE.alt },
