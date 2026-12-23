@@ -12,6 +12,32 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * Brand fonts are self-hosted (latin subset, woff2) from public/fonts and preloaded in
+ * __root.tsx, so text does not wait on Google Fonts or swap late from fallback metrics.
+ */
+@font-face {
+  font-family: "Bungee";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bungee-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Passion One";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/passion-one-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+}
+
+/*
  * Design system definition.
  *
  * The design lives in this file: oklch color tokens on the shadcn variables

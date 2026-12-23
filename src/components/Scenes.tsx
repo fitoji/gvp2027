@@ -1,8 +1,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Line, OrbitControls, useTexture } from "@react-three/drei";
-import { Suspense, useEffect, useRef, useMemo } from "react";
+import { Line } from "@react-three/drei";
+import { useEffect, useRef, useMemo } from "react";
 import * as THREE from "three";
-import mileiLabel from "@/assets/milei_label.png";
 import { useIsViceTheme } from "@/lib/theme";
 
 // The tropical diorama stays independent from the radio player.
@@ -245,88 +244,4 @@ export function PalmScene() {
   );
 }
 
-function DiscLabel() {
-  const tex = useTexture(mileiLabel);
-  useMemo(() => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
-  }, [tex]);
-  return (
-    <mesh position={[0, 0.033, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <circleGeometry args={[0.71, 64]} />
-      <meshBasicMaterial map={tex} toneMapped={false} />
-    </mesh>
-  );
-}
 
-function Turntable({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
-  const disc = useRef<THREE.Group>(null);
-  const arm = useRef<THREE.Group>(null);
-  useFrame((_, d) => {
-    if (disc.current && playing) disc.current.rotation.y -= d * 3.5;
-    if (arm.current) {
-      const target = playing ? -0.45 : 0;
-      arm.current.rotation.y += (target - arm.current.rotation.y) * 0.08;
-    }
-  });
-  return (
-    <group
-      onClick={(e) => { e.stopPropagation(); onToggle(); }}
-      onPointerOver={() => (document.body.style.cursor = "pointer")}
-      onPointerOut={() => (document.body.style.cursor = "auto")}
-      rotation={[0.5, -0.4, 0]}
-    >
-      <mesh position={[0, -0.25, 0]}>
-        <boxGeometry args={[5, 0.4, 4]} />
-        <meshStandardMaterial color="#1a0b2e" metalness={0.4} roughness={0.4} />
-      </mesh>
-      <mesh position={[-0.5, 0.0, 0]}>
-        <cylinderGeometry args={[1.75, 1.75, 0.1, 64]} />
-        <meshStandardMaterial color="#888" metalness={0.9} roughness={0.2} />
-      </mesh>
-      <group ref={disc} position={[-0.5, 0.08, 0]}>
-        <mesh>
-          <cylinderGeometry args={[1.65, 1.65, 0.04, 64]} />
-          <meshStandardMaterial color="#0a0a0a" roughness={0.3} />
-        </mesh>
-        <mesh position={[0, 0.025, 0]}>
-          <cylinderGeometry args={[0.74, 0.74, 0.01, 64]} />
-          <meshStandardMaterial color="#39ff88" />
-        </mesh>
-        <DiscLabel />
-        <mesh position={[1.2, 0.032, 0]}>
-          <boxGeometry args={[0.25, 0.01, 0.12]} />
-          <meshStandardMaterial color="#ff3db8" />
-        </mesh>
-      </group>
-      <group ref={arm} position={[1.9, 0.15, -1.3]}>
-        <mesh>
-          <cylinderGeometry args={[0.22, 0.22, 0.3, 24]} />
-          <meshStandardMaterial color="#ff3db8" metalness={0.6} />
-        </mesh>
-        <mesh position={[-0.35, 0.15, 1.1]} rotation={[0, 0.3, 0]}>
-          <boxGeometry args={[0.07, 0.07, 2.4]} />
-          <meshStandardMaterial color="#ddd" metalness={0.9} roughness={0.2} />
-        </mesh>
-      </group>
-      <mesh position={[1.9, 0.0, 1.4]}>
-        <cylinderGeometry args={[0.25, 0.25, 0.15, 24]} />
-        <meshStandardMaterial color={playing ? "#39ff88" : "#ff3b3b"} emissive={playing ? "#39ff88" : "#ff3b3b"} emissiveIntensity={0.8} />
-      </mesh>
-    </group>
-  );
-}
-
-export function TurntableScene({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
-  return (
-    <Canvas camera={{ position: [0, 3, 6.5], fov: 45 }}>
-      <ambientLight intensity={0.5} />
-      <pointLight position={[3, 5, 3]} intensity={40} color="#ff3db8" />
-      <pointLight position={[-4, 3, 2]} intensity={30} color="#39ff88" />
-      <Suspense fallback={null}>
-        <Turntable playing={playing} onToggle={onToggle} />
-      </Suspense>
-      <OrbitControls enableZoom={false} enablePan={false} />
-    </Canvas>
-  );
-}

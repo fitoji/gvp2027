@@ -1,4 +1,4 @@
-import { useEffect, useState, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 
 import {
   Carousel,
@@ -47,9 +47,11 @@ const CAPTURES = [
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export function ScreenshotCarousel() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
 
   useEffect(() => {
     if (!api) {
@@ -68,7 +70,21 @@ export function ScreenshotCarousel() {
   }, [api]);
 
   useEffect(() => {
-    if (!api || paused) {
+    const element = sectionRef.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry) setInView(entry.isIntersecting);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!api || paused || !inView) {
       return;
     }
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -78,7 +94,7 @@ export function ScreenshotCarousel() {
     // Restarts on every slide change so manual navigation gets a full interval.
     const timer = window.setInterval(() => api.scrollNext(), AUTOPLAY_DELAY_MS);
     return () => window.clearInterval(timer);
-  }, [api, paused, selected]);
+  }, [api, paused, inView, selected]);
 
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -89,7 +105,7 @@ export function ScreenshotCarousel() {
   const total = CAPTURES.length;
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-10 text-center">
+    <section ref={sectionRef} className="mx-auto max-w-6xl px-5 py-10 text-center">
       <h2 className="font-display text-4xl md:text-6xl">
         Lo que pasó en <span className="text-primary">𝕏</span>
       </h2>
@@ -130,6 +146,7 @@ export function ScreenshotCarousel() {
                     <img
                       src={capture.src}
                       alt={capture.alt}
+                      loading="lazy"
                       className="max-h-full w-auto max-w-full rounded-sm object-contain"
                       decoding="async"
                     />

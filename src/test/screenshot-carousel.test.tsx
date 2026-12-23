@@ -88,6 +88,64 @@ describe("Screenshot carousel", () => {
     expect(await screen.findByText("02 / 07")).toBeInTheDocument();
   });
 
+  it("lazy loads every capture image", () => {
+    render(<ScreenshotCarousel />);
+
+    for (const image of screen.getAllByRole("img")) {
+      expect(image).toHaveAttribute("loading", "lazy");
+    }
+  });
+
+  it("pauses automatic advance while the carousel is off screen", async () => {
+    const originalObserver = globalThis.IntersectionObserver;
+    let callback: IntersectionObserverCallback = () => {};
+    globalThis.IntersectionObserver = class {
+      private readonly observerCallback: IntersectionObserverCallback;
+      constructor(observerCallback: IntersectionObserverCallback) {
+        this.observerCallback = observerCallback;
+      }
+      observe(target: Element) {
+        if (target.tagName === "SECTION") {
+          callback = this.observerCallback;
+        }
+      }
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+
+    try {
+      vi.useFakeTimers();
+      render(<ScreenshotCarousel />);
+
+      await act(async () => {
+        callback(
+          [{ isIntersecting: false } as IntersectionObserverEntry],
+          {} as IntersectionObserver,
+        );
+      });
+      expect(screen.getByText("01 / 07")).toBeInTheDocument();
+      await act(async () => {
+        vi.advanceTimersByTime(10000);
+      });
+      expect(screen.getByText("01 / 07")).toBeInTheDocument();
+
+      await act(async () => {
+        callback(
+          [{ isIntersecting: true } as IntersectionObserverEntry],
+          {} as IntersectionObserver,
+        );
+      });
+      await act(async () => {
+        vi.advanceTimersByTime(5000);
+      });
+      vi.useRealTimers();
+
+      expect(await screen.findByText("02 / 07")).toBeInTheDocument();
+    } finally {
+      globalThis.IntersectionObserver = originalObserver;
+    }
+  });
+
   it("does not advance automatically when reduced motion is preferred", async () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({
       matches: true,

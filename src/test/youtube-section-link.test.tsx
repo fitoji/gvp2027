@@ -8,7 +8,16 @@ const Index = Route.options.component as React.ComponentType;
 vi.stubGlobal(
   "IntersectionObserver",
   class {
-    observe() {}
+    private readonly callback: IntersectionObserverCallback;
+    constructor(callback: IntersectionObserverCallback) {
+      this.callback = callback;
+    }
+    observe(target: Element) {
+      this.callback(
+        [{ isIntersecting: true, target } as IntersectionObserverEntry],
+        this as unknown as IntersectionObserver,
+      );
+    }
     unobserve() {}
     disconnect() {}
   },

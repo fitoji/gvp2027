@@ -21,6 +21,7 @@ describe("YouTube channels", () => {
       );
       expect(iframe.getAttribute("title")).toBeTruthy();
       expect(iframe.getAttribute("allowfullscreen")).not.toBeNull();
+      expect(iframe.getAttribute("loading")).toBe("lazy");
     });
   });
 });

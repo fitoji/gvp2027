@@ -8,13 +8,23 @@ import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
 import { LiveBadge } from "../components/LiveBadge";
+import { LazyOnVisible } from "../components/LazyOnVisible";
 import { MarqueeBand } from "../components/MarqueeBand";
-import { ScreenshotCarousel } from "../components/ScreenshotCarousel";
 import { ThemeSelector } from "../components/ThemeSelector";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_URL, structuredData } from "../lib/seo";
-import { buildMarqueeText, marqueeDurationSeconds, parseFrases, splitMarqueeItems } from "../lib/marquee";
+import {
+  buildMarqueeText,
+  marqueeDurationSeconds,
+  parseFrases,
+  splitMarqueeItems,
+} from "../lib/marquee";
 
-const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ default: m.PalmScene })));
+const PalmScene = lazy(() =>
+  import("../components/Scenes").then((m) => ({ default: m.PalmScene })),
+);
+const ScreenshotCarousel = lazy(() =>
+  import("../components/ScreenshotCarousel").then((m) => ({ default: m.ScreenshotCarousel })),
+);
 
 // Link del post con la radio; el embed reproduce el post de X.
 const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
@@ -67,29 +77,59 @@ export function XPostEmbed({ url = X_URL }: { url?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+
+    let cancelled = false;
+    let observer: IntersectionObserver | undefined;
+
     const load = () => {
-      const twttr = (window as unknown as { twttr?: { widgets?: { load: (el?: HTMLElement | null) => void } } }).twttr;
+      if (cancelled) return;
+      const twttr = (
+        window as unknown as { twttr?: { widgets?: { load: (el?: HTMLElement | null) => void } } }
+      ).twttr;
       twttr?.widgets?.load(ref.current);
     };
 
-    const existing = document.querySelector('script[data-twitter-widgets="true"]') as HTMLScriptElement | null;
-    if ((window as unknown as { twttr?: { widgets?: unknown } }).twttr?.widgets) {
-      load();
-      return;
+    const start = () => {
+      const existing = document.querySelector(
+        'script[data-twitter-widgets="true"]',
+      ) as HTMLScriptElement | null;
+      if ((window as unknown as { twttr?: { widgets?: unknown } }).twttr?.widgets) {
+        load();
+        return;
+      }
+
+      if (existing) {
+        existing.addEventListener("load", load, { once: true });
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      script.charset = "utf-8";
+      script.dataset["twitterWidgets"] = "true";
+      script.addEventListener("load", load, { once: true });
+      document.body.appendChild(script);
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      start();
+    } else {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer?.disconnect();
+          start();
+        }
+      });
+      observer.observe(container);
     }
 
-    if (existing) {
-      existing.addEventListener("load", load, { once: true });
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.src = "https://platform.twitter.com/widgets.js";
-    script.async = true;
-    script.charset = "utf-8";
-    script.dataset["twitterWidgets"] = "true";
-    script.addEventListener("load", load, { once: true });
-    document.body.appendChild(script);
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
   }, [url]);
 
   return (
@@ -105,8 +145,13 @@ export function RadioPlaylists() {
   return (
     <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
       {X_PLAYLIST_URLS.map((url) => (
-        <div key={url} className="rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6">
-          <ClientOnly fallback={<p className="font-display text-muted-foreground">Cargando la radio...</p>}>
+        <div
+          key={url}
+          className="rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6"
+        >
+          <ClientOnly
+            fallback={<p className="font-display text-muted-foreground">Cargando la radio...</p>}
+          >
             <XPostEmbed url={url} />
           </ClientOnly>
         </div>
@@ -141,8 +186,13 @@ export function ScheduleCards() {
           badge: "bg-secondary text-secondary-foreground",
         },
       ].map(({ icon, title, slot, description, badge }) => (
-        <div key={title} className="rounded-3xl border-2 border-foreground bg-card p-6 shadow-brutal odd:rotate-1 even:-rotate-1">
-          <div className={`mb-5 grid h-14 w-14 place-items-center rounded-2xl border-2 border-foreground text-3xl shadow-brutal ${badge}`}>
+        <div
+          key={title}
+          className="rounded-3xl border-2 border-foreground bg-card p-6 shadow-brutal odd:rotate-1 even:-rotate-1"
+        >
+          <div
+            className={`mb-5 grid h-14 w-14 place-items-center rounded-2xl border-2 border-foreground text-3xl shadow-brutal ${badge}`}
+          >
             {icon}
           </div>
           <h3 className="font-display text-2xl">{title}</h3>
@@ -187,14 +237,17 @@ export function YoutubeChannels() {
           key={playlistId}
           className="aspect-video overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal"
         >
-          <iframe
-            className="h-full w-full"
-            src={`https://www.youtube.com/embed/videoseries?list=${playlistId}`}
-            title={title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
+          <LazyOnVisible className="h-full w-full" rootMargin="0px">
+            <iframe
+              className="h-full w-full"
+              src={`https://www.youtube.com/embed/videoseries?list=${playlistId}`}
+              title={title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </LazyOnVisible>
         </div>
       ))}
     </div>
@@ -239,19 +292,32 @@ function Index() {
             LA RADIO <span className="whitespace-nowrap text-primary">DE LA</span> PIOLACIÓN
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
-            #GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
+            #GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no
+            consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
           </p>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
-            #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por sectores libertarios y seguidores de Javier Milei.
+            #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por
+            sectores libertarios y seguidores de Javier Milei.
           </p>
           <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href="#radio" className="rounded-full border-2 border-foreground bg-secondary px-6 py-3 text-center font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a
+              href="#radio"
+              className="rounded-full border-2 border-foreground bg-secondary px-6 py-3 text-center font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto"
+            >
               ▶ Dale play a la radio ↓
             </a>
-            <a href={X_BROADCAST_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a
+              href={X_BROADCAST_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto"
+            >
               Escuchanos en 𝕏
             </a>
-            <a href="#canales" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a
+              href="#canales"
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto"
+            >
               <Youtube className="h-5 w-5" />
               Miranos en YouTube
             </a>
@@ -267,23 +333,39 @@ function Index() {
       </section>
 
       <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">
-        <h2 className="font-display text-4xl md:text-6xl">Escuchá la <span className="text-secondary">radio</span></h2>
-        <p className="mt-3 text-muted-foreground">Dos playlists directo de X. Dale play y subí el volumen.</p>
+        <h2 className="font-display text-4xl md:text-6xl">
+          Escuchá la <span className="text-secondary">radio</span>
+        </h2>
+        <p className="mt-3 text-muted-foreground">
+          Dos playlists directo de X. Dale play y subí el volumen.
+        </p>
         <RadioPlaylists />
       </section>
 
       <div className="my-10 flex flex-col gap-6" data-marquees>
         <MarqueeBand text={firstMarqueeText} duration={firstMarqueeDuration} />
-        <MarqueeBand text={secondMarqueeText} duration={secondMarqueeDuration} direction="reverse" />
+        <MarqueeBand
+          text={secondMarqueeText}
+          duration={secondMarqueeDuration}
+          direction="reverse"
+        />
       </div>
 
       <section id="canales" className="mx-auto max-w-6xl px-5 py-10 text-center">
-        <h2 className="font-display text-4xl md:text-6xl">Mirá los <span className="text-primary">canales</span></h2>
-        <p className="mt-3 text-muted-foreground">El Ministerio y el Seguidor de la GVP2027. Suscribite o hacete el que no viste nada.</p>
+        <h2 className="font-display text-4xl md:text-6xl">
+          Mirá los <span className="text-primary">canales</span>
+        </h2>
+        <p className="mt-3 text-muted-foreground">
+          El Ministerio y el Seguidor de la GVP2027. Suscribite o hacete el que no viste nada.
+        </p>
         <YoutubeChannels />
       </section>
 
-      <ScreenshotCarousel />
+      <LazyOnVisible className="min-h-[560px] md:min-h-[880px]">
+        <Suspense fallback={null}>
+          <ScreenshotCarousel />
+        </Suspense>
+      </LazyOnVisible>
 
       <ScheduleCards />
 

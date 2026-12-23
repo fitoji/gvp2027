@@ -56,6 +56,7 @@ public/
   og-image.png          1200x630 Open Graph / Twitter card image
   apple-touch-icon.png  180x180 touch icon
   favicon.svg
+  fonts/                self-hosted brand fonts (woff2), preloaded in __root.tsx
 ```
 
 ## How it works
