@@ -1,6 +1,6 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
-import { Youtube } from "lucide-react";
+import { Play, Youtube } from "lucide-react";
 import { playRadio } from "../lib/radio";
 import { scrollToSection } from "../lib/section-transition";
 import { SectionTransitions } from "../components/SectionTransitions";
@@ -271,16 +271,17 @@ function Index() {
       <BeachBackdrop />
       <header className={`site-header sticky top-0 z-40 ${scrolled ? "is-scrolled" : ""}`}>
         <div className="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
-          <span className="site-logo font-display text-2xl">🏝️ #GVP2027</span>
+          <span className="site-logo font-display text-xl sm:text-2xl">🏝️ #GVP2027</span>
           <div className="site-header-actions flex flex-wrap items-center justify-end gap-2">
             <ThemeSelector />
             <PwaInstallButton />
             <a
               href="#radio"
               onClick={handleHeaderListen}
-              className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-foreground bg-primary p-0 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:h-auto sm:w-auto sm:px-4 sm:py-2"
             >
-              ▶ Escuchar
+              <Play className="h-4 w-4 fill-current sm:hidden" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">▶ Escuchar</span>
             </a>
           </div>
         </div>
@@ -331,7 +332,7 @@ function Index() {
             </Suspense>
           </ClientOnly>
         </div>
-        <HeroCaptureStrip className="md:col-start-2 xl:col-start-3 xl:-ml-15" />
+        <HeroCaptureStrip className="hidden sm:block md:col-start-2 xl:col-start-3 xl:-ml-15" />
       </section>
 
       <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">

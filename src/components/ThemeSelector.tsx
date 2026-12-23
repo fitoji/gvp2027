@@ -13,9 +13,9 @@ function applyTheme(theme: Theme) {
   root.toggle(CLASSIC_CLASS, theme === "classic");
 }
 
-const OPTIONS: Array<{ value: Theme; label: string; hint: string }> = [
-  { value: "classic", label: "🏝️ Clásico", hint: "Tema clásico de #GVP2027" },
-  { value: "vice", label: "🌆 Vice 80s", hint: "Tema Vice City: neón rosa y cyan" },
+const OPTIONS: Array<{ value: Theme; icon: string; name: string; hint: string }> = [
+  { value: "classic", icon: "🏝️", name: "Clásico", hint: "Tema clásico de #GVP2027" },
+  { value: "vice", icon: "🌆", name: "Vice 80s", hint: "Tema Vice City: neón rosa y cyan" },
 ];
 
 export function ThemeSelector() {
@@ -54,13 +54,14 @@ export function ThemeSelector() {
             title={option.hint}
             aria-pressed={active}
             onClick={() => select(option.value)}
-            className={`rounded-full px-3 py-1.5 font-display text-xs transition-colors duration-200 sm:text-sm ${
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-full p-0 font-display transition-colors duration-200 sm:h-auto sm:w-auto sm:gap-1 sm:px-3 sm:py-1.5 sm:text-sm ${
               active
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {option.label}
+            <span className="text-base leading-none sm:text-sm">{option.icon}</span>
+            <span className="sr-only sm:not-sr-only"> {option.name}</span>
           </button>
         );
       })}
