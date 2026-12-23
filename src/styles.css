@@ -147,6 +147,15 @@
   }
 }
 
+/*
+ * The sticky header changes height on scroll. Disable scroll anchoring so the browser
+ * does not fight that height transition with scroll jumps near the top, which made the
+ * header oscillate between states.
+ */
+html {
+  overflow-anchor: none;
+}
+
 /* Sticky header: clear at the top, fades in its backdrop and rule once the page scrolls. */
 .site-header {
   position: sticky;
