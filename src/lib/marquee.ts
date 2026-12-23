@@ -1,6 +1,6 @@
 // Marquee helpers: the ticker must show every phrase, at a readable constant speed.
 
-const ITEM_PREFIX = "🌴 ";
+const ITEM_PREFIX = "🏝️ ";
 const CHARS_PER_SECOND = 10;
 
 /** Split the phrases file: one phrase per line, `#` lines are comments, `1. ` numbering is stripped. */

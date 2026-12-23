@@ -18,7 +18,7 @@ describe("marquee", () => {
     const text = buildMarqueeText(items);
 
     for (const item of items) {
-      const occurrences = text.split(`🌴 ${item} `).length - 1;
+      const occurrences = text.split(`🏝️ ${item} `).length - 1;
       expect(occurrences).toBe(1);
     }
   });

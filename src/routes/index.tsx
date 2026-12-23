@@ -25,16 +25,16 @@ const X_BROADCAST_URL = "https://x.com/i/broadcasts/2nQbgroOEpLPOp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "#GVP2027 🌴 La radio online que nadie pidió" },
+      { title: "#GVP2027 🏝️ La radio online que nadie pidió" },
       { name: "description", content: DEFAULT_DESCRIPTION },
-      { property: "og:title", content: "#GVP2027 🌴 La radio online que nadie pidió" },
+      { property: "og:title", content: "#GVP2027 🏝️ La radio online que nadie pidió" },
       { property: "og:description", content: DEFAULT_DESCRIPTION },
       { property: "og:url", content: `${SITE_URL}/` },
       { property: "og:image", content: OG_IMAGE.url },
       { property: "og:image:width", content: String(OG_IMAGE.width) },
       { property: "og:image:height", content: String(OG_IMAGE.height) },
       { property: "og:image:alt", content: OG_IMAGE.alt },
-      { name: "twitter:title", content: "#GVP2027 🌴 La radio online que nadie pidió" },
+      { name: "twitter:title", content: "#GVP2027 🏝️ La radio online que nadie pidió" },
       { name: "twitter:description", content: DEFAULT_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE.url },
       { name: "twitter:image:alt", content: OG_IMAGE.alt },
@@ -217,7 +217,7 @@ function Index() {
       <BeachBackdrop />
       <header className={`site-header sticky top-0 z-40 ${scrolled ? "is-scrolled" : ""}`}>
         <div className="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
-          <span className="site-logo font-display text-2xl">🌴 #GVP2027</span>
+          <span className="site-logo font-display text-2xl">🏝️ #GVP2027</span>
           <div className="site-header-actions flex flex-wrap items-center justify-end gap-2">
             <ThemeSelector />
             <PwaInstallButton />
@@ -258,8 +258,8 @@ function Index() {
           </div>
         </div>
         <div className="h-[280px] sm:h-[420px] md:h-[560px]">
-          <ClientOnly fallback={<div className="grid h-full place-items-center text-9xl">🌴</div>}>
-            <Suspense fallback={<div className="grid h-full place-items-center text-9xl">🌴</div>}>
+          <ClientOnly fallback={<div className="grid h-full place-items-center text-9xl">🏝️</div>}>
+            <Suspense fallback={<div className="grid h-full place-items-center text-9xl">🏝️</div>}>
               <PalmScene />
             </Suspense>
           </ClientOnly>
@@ -288,7 +288,7 @@ function Index() {
       <ScheduleCards />
 
       <footer className="border-t-2 border-foreground px-5 py-8 text-center text-sm text-muted-foreground">
-        <p>🌴</p>
+        <p>🏝️</p>
         <p>RADIO #GVP2027 — todos los hits en un solo lugar</p>
         <p className="mt-2">Hecha por y para gordos #GVP 🏝️</p>
         <p className="mt-2">

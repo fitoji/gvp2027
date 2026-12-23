@@ -5,7 +5,7 @@ import { MarqueeBand } from "../components/MarqueeBand";
 
 describe("Marquee band", () => {
   it("renders a forward track with one accessible copy and a hidden duplicate", () => {
-    const { container } = render(<MarqueeBand text="🌴 GVP2027 " duration={30} />);
+    const { container } = render(<MarqueeBand text="🏝️ GVP2027 " duration={30} />);
     const track = container.querySelector("[data-marquee]");
 
     expect(track).toHaveClass("animate-marquee");
@@ -15,7 +15,7 @@ describe("Marquee band", () => {
   });
 
   it("renders a reverse track when direction is reverse", () => {
-    const { container } = render(<MarqueeBand text="🌴 GVP2027 " duration={30} direction="reverse" />);
+    const { container } = render(<MarqueeBand text="🏝️ GVP2027 " duration={30} direction="reverse" />);
 
     expect(container.querySelector("[data-marquee]")).toHaveClass("animate-marquee-reverse");
   });

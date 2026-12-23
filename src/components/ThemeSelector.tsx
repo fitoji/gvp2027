@@ -14,7 +14,7 @@ function applyTheme(theme: Theme) {
 }
 
 const OPTIONS: Array<{ value: Theme; label: string; hint: string }> = [
-  { value: "classic", label: "🌴 Clásico", hint: "Tema clásico de #GVP2027" },
+  { value: "classic", label: "🏝️ Clásico", hint: "Tema clásico de #GVP2027" },
   { value: "vice", label: "🌆 Vice 80s", hint: "Tema Vice City: neón rosa y cyan" },
 ];
 
