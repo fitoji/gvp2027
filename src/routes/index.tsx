@@ -18,7 +18,6 @@ const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ defau
 const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
 // Link del botón "Escuchanos en 𝕏": la transmisión en vivo.
 const X_BROADCAST_URL = "https://x.com/i/broadcasts/2nQbgroOEpLPOp";
-const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -223,7 +222,7 @@ function Index() {
             <a href={X_BROADCAST_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               Escuchanos en 𝕏
             </a>
-            <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a href="#canales" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               <Youtube className="h-5 w-5" />
               Miranos en YouTube
             </a>
@@ -253,7 +252,7 @@ function Index() {
         <MarqueeBand text={secondMarqueeText} duration={secondMarqueeDuration} direction="reverse" />
       </div>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 text-center">
+      <section id="canales" className="mx-auto max-w-6xl px-5 py-10 text-center">
         <h2 className="font-display text-4xl md:text-6xl">Mirá los <span className="text-primary">canales</span></h2>
         <p className="mt-3 text-muted-foreground">El Ministerio y el Seguidor de la GVP2027. Suscribite o hacete el que no viste nada.</p>
         <YoutubeChannels />
