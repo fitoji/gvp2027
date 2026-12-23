@@ -16,6 +16,8 @@ const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ defau
 
 // Link del post con la radio; el embed reproduce el post de X.
 const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
+// Link del botón "Escuchanos en 𝕏": la transmisión en vivo.
+const X_BROADCAST_URL = "https://x.com/i/broadcasts/2nQbgroOEpLPOp";
 const YOUTUBE_URL = "https://www.youtube.com/@MinisterioGVP";
 
 export const Route = createFileRoute("/")({
@@ -218,7 +220,7 @@ function Index() {
             <a href="#radio" className="rounded-full border-2 border-foreground bg-secondary px-6 py-3 text-center font-display text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               ▶ Dale play a la radio ↓
             </a>
-            <a href={X_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
+            <a href={X_BROADCAST_URL} target="_blank" rel="noreferrer" className="rounded-full border-2 border-foreground bg-accent px-6 py-3 text-center font-display text-accent-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
               Escuchanos en 𝕏
             </a>
             <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-foreground bg-[#FF0000] px-6 py-3 font-display text-white shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95 sm:w-auto">
