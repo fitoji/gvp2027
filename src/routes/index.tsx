@@ -16,6 +16,7 @@ const PalmScene = lazy(() => import("../components/Scenes").then((m) => ({ defau
 
 // Link del post con la radio; el embed reproduce el post de X.
 const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
+const X_PLAYLIST_URLS = [X_URL, "https://x.com/PugnaVT/status/2133785490927022417"];
 // Link del botón "Escuchanos en 𝕏": la transmisión en vivo.
 const X_BROADCAST_URL = "https://x.com/i/broadcasts/2nQbgroOEpLPOp";
 
@@ -60,7 +61,7 @@ const firstMarqueeDuration = marqueeDurationSeconds(firstMarqueeText.length);
 const secondMarqueeText = buildMarqueeText(secondHalf);
 const secondMarqueeDuration = marqueeDurationSeconds(secondMarqueeText.length);
 
-export function XPostEmbed() {
+export function XPostEmbed({ url = X_URL }: { url?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -87,13 +88,27 @@ export function XPostEmbed() {
     script.dataset["twitterWidgets"] = "true";
     script.addEventListener("load", load, { once: true });
     document.body.appendChild(script);
-  }, []);
+  }, [url]);
 
   return (
     <div ref={ref} className="flex justify-center">
       <blockquote className="twitter-tweet" data-media-max-width="560">
-        <a href={X_URL}>#GVP2027 RADIO en X</a>
+        <a href={url}>#GVP2027 RADIO en X</a>
       </blockquote>
+    </div>
+  );
+}
+
+export function RadioPlaylists() {
+  return (
+    <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      {X_PLAYLIST_URLS.map((url) => (
+        <div key={url} className="rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6">
+          <ClientOnly fallback={<p className="font-display text-muted-foreground">Cargando la radio...</p>}>
+            <XPostEmbed url={url} />
+          </ClientOnly>
+        </div>
+      ))}
     </div>
   );
 }
@@ -239,12 +254,8 @@ function Index() {
 
       <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">
         <h2 className="font-display text-4xl md:text-6xl">Escuchá la <span className="text-secondary">radio</span></h2>
-        <p className="mt-3 text-muted-foreground">La transmisión sale directo de X. Dale play y subí el volumen.</p>
-        <div className="mx-auto mt-6 max-w-3xl rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6">
-          <ClientOnly fallback={<p className="font-display text-muted-foreground">Cargando la radio...</p>}>
-            <XPostEmbed />
-          </ClientOnly>
-        </div>
+        <p className="mt-3 text-muted-foreground">Dos playlists directo de X. Dale play y subí el volumen.</p>
+        <RadioPlaylists />
       </section>
 
       <div className="my-10 flex flex-col gap-6" data-marquees>
