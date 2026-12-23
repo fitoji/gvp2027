@@ -7,6 +7,7 @@ import { SectionTransitions } from "../components/SectionTransitions";
 import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
+import { HeroCaptureStrip } from "../components/HeroCaptureStrip";
 import { LiveBadge } from "../components/LiveBadge";
 import { LazyOnVisible } from "../components/LazyOnVisible";
 import { MarqueeBand } from "../components/MarqueeBand";
@@ -285,10 +286,10 @@ function Index() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-6 px-5 pt-4 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-6 px-5 pt-4 md:grid-cols-2 xl:grid-cols-[384px_420px_320px]">
         <div>
           <LiveBadge />
-          <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl">
+          <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl xl:text-6xl">
             LA RADIO <span className="whitespace-nowrap text-primary">DE LA</span> PIOLACIÓN
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
@@ -323,13 +324,14 @@ function Index() {
             </a>
           </div>
         </div>
-        <div className="h-[280px] sm:h-[420px] md:h-[560px]">
+        <div className="relative z-10 h-[280px] sm:h-[420px] md:h-[560px]">
           <ClientOnly fallback={<div className="grid h-full place-items-center text-9xl">🏝️</div>}>
             <Suspense fallback={<div className="grid h-full place-items-center text-9xl">🏝️</div>}>
               <PalmScene />
             </Suspense>
           </ClientOnly>
         </div>
+        <HeroCaptureStrip className="md:col-start-2 xl:col-start-3 xl:-ml-15" />
       </section>
 
       <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">
@@ -361,11 +363,13 @@ function Index() {
         <YoutubeChannels />
       </section>
 
-      <LazyOnVisible className="min-h-[560px] md:min-h-[880px]">
-        <Suspense fallback={null}>
-          <ScreenshotCarousel />
-        </Suspense>
-      </LazyOnVisible>
+      <div id="capturas" className="scroll-mt-24">
+        <LazyOnVisible className="min-h-[560px] md:min-h-[880px]">
+          <Suspense fallback={null}>
+            <ScreenshotCarousel />
+          </Suspense>
+        </LazyOnVisible>
+      </div>
 
       <ScheduleCards />
 
