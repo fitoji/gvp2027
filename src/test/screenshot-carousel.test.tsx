@@ -40,8 +40,8 @@ describe("Screenshot carousel", () => {
   it("invites visitors to post more captures on X with the hashtag", () => {
     render(<ScreenshotCarousel />);
 
-    const link = screen.getByRole("link", { name: /Agregalas en 𝕏 con #gvp2027\.dev\.ar/i });
-    expect(link).toHaveAttribute("href", "https://x.com/intent/post?text=%23gvp2027.dev.ar");
+    const link = screen.getByRole("link", { name: /Agregalas en 𝕏 con #gvp2027 #web/i });
+    expect(link).toHaveAttribute("href", "https://x.com/intent/post?text=%23gvp2027%20%23web");
     expect(link).toHaveAttribute("target", "_blank");
   });
 

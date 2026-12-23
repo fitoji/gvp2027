@@ -12,7 +12,7 @@ import { CAPTURES } from "@/lib/captures";
 import { cn } from "@/lib/utils";
 
 const AUTOPLAY_DELAY_MS = 5000;
-const X_CAPTURE_URL = "https://x.com/intent/post?text=%23gvp2027.dev.ar";
+const X_CAPTURE_URL = "https://x.com/intent/post?text=%23gvp2027%20%23web";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -90,7 +90,7 @@ export function ScreenshotCarousel() {
           rel="noreferrer"
           className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
         >
-          Agregalas en 𝕏 con #gvp2027.dev.ar
+          Agregalas en 𝕏 con #gvp2027 #web
         </a>
       </p>
 
