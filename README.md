@@ -34,7 +34,6 @@ Live at <https://gvp2027.dev.ar>.
 | `pnpm format` | Prettier write |
 | `pnpm test` | Vitest run (single pass) |
 | `pnpm test:watch` | Vitest watch |
-| `pnpm deploy` | Build and deploy the Cloudflare Worker (`wrangler`) |
 
 ## Project layout
 
@@ -92,12 +91,10 @@ Production is Vercel project `gvp2027-1`, connected to the GitHub repository `fi
 (branch `main`). **Vercel builds from Git**, not from the local working tree: changes must be
 committed and pushed to reach production.
 
-- `vite.config.ts` selects the Nitro preset per platform: `vercel` when the `VERCEL` env var
-  is set, `cloudflare-module` otherwise. That keeps the Cloudflare Worker deploy path working
-  while producing a Vercel build on Vercel.
+- `vite.config.ts` uses the Nitro `vercel` preset, so every build produces Vercel output in
+  `.vercel/output/`.
 - The local repo is linked to `gvp2027-1` through `.vercel/project.json` (gitignored), so
   `vercel --prod` targets the right project.
-- Workers deploy stays available via `pnpm deploy` (Cloudflare config in `.output/server/wrangler.json`).
 
 ### Custom domain
 
@@ -107,8 +104,7 @@ subdomain and does not delegate the zone:
 - The record is a **CNAME** from `gvp2027` to Vercel's per-domain target
   (`<hash>.vercel-dns-017.com`; Vercel shows the current value under Settings → Domains).
 - Ownership is verified with the `_vercel` **TXT** record (`vc-domain-verify=...`) published
-  by dev.ar for 24 hours; there is no zone delegation, so a Cloudflare Workers custom domain
-  is not possible on this subdomain.
+  by dev.ar for 24 hours; there is no zone delegation.
 
 ## Testing
 
