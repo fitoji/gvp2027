@@ -150,6 +150,39 @@ async function handleHeaderListen(event: MouseEvent<HTMLAnchorElement>) {
   }
 }
 
+const YOUTUBE_CHANNELS = [
+  {
+    title: "Canal de YouTube de Ministerio #GVP",
+    playlistId: "UU0rrq0e4CY-y1mmaHIKm1lg",
+  },
+  {
+    title: "Canal de YouTube de Seguidor de la GVP2027",
+    playlistId: "UUTdicZZjnYVZ9oNuO-uNvQw",
+  },
+];
+
+export function YoutubeChannels() {
+  return (
+    <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      {YOUTUBE_CHANNELS.map(({ title, playlistId }) => (
+        <div
+          key={playlistId}
+          className="aspect-video overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal"
+        >
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube.com/embed/videoseries?list=${playlistId}`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Index() {
   return (
     <main className="isolate min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -219,18 +252,9 @@ function Index() {
       </div>
 
       <section className="mx-auto max-w-6xl px-5 py-10 text-center">
-        <h2 className="font-display text-4xl md:text-6xl">Mirá el <span className="text-primary">canal</span></h2>
-        <p className="mt-3 text-muted-foreground">El Ministerio en vivo y en directo. Suscribite o hacete el que no viste nada.</p>
-        <div className="mx-auto mt-6 aspect-video max-w-4xl overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal">
-          <iframe
-            className="h-full w-full"
-            src="https://www.youtube.com/embed/videoseries?list=UU0rrq0e4CY-y1mmaHIKm1lg"
-            title="Canal de YouTube de Ministerio #GVP"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        </div>
+        <h2 className="font-display text-4xl md:text-6xl">Mirá los <span className="text-primary">canales</span></h2>
+        <p className="mt-3 text-muted-foreground">El Ministerio y el Seguidor de la GVP2027. Suscribite o hacete el que no viste nada.</p>
+        <YoutubeChannels />
       </section>
 
       <ScreenshotCarousel />
