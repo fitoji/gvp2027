@@ -1,6 +1,6 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Line, OrbitControls, useTexture } from "@react-three/drei";
-import { Suspense, useRef, useMemo } from "react";
+import { Suspense, useEffect, useRef, useMemo } from "react";
 import * as THREE from "three";
 import mileiLabel from "@/assets/milei_label.png";
 
@@ -81,14 +81,41 @@ function Palm() {
 
 function HappySun() {
   const sun = useRef<THREE.Group>(null);
+  const { gl } = useThree();
+  const pointer = useRef({ x: 0, y: 0 });
   const smile = useMemo(() => Array.from({ length: 17 }, (_, i) => {
     const angle = Math.PI + i / 16 * Math.PI;
     return new THREE.Vector3(Math.cos(angle) * 0.31, Math.sin(angle) * 0.24 - 0.03, 0.64);
   }), []);
-  useFrame((s) => {
-    if (sun.current) sun.current.position.y = 4.1 + Math.sin(s.clock.elapsedTime * 1.1) * 0.09;
+
+  useEffect(() => {
+    const onPointerMove = (event: PointerEvent) => {
+      if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        pointer.current.x = 0;
+        pointer.current.y = 0;
+        return;
+      }
+      const rect = gl.domElement.getBoundingClientRect();
+      pointer.current.x = THREE.MathUtils.clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1.5, 1.5);
+      pointer.current.y = THREE.MathUtils.clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1.5, 1.5);
+    };
+    window.addEventListener("pointermove", onPointerMove);
+    return () => window.removeEventListener("pointermove", onPointerMove);
+  }, [gl]);
+
+  useFrame((s, delta) => {
+    if (!sun.current) return;
+    sun.current.position.y = 4.1 + Math.sin(s.clock.elapsedTime * 1.1) * 0.09;
+    // Look toward the cursor with frame-rate independent smoothing; the face sits on +Z.
+    const smoothing = 1 - Math.exp(-delta * 9);
+    const targetX = -0.16 + pointer.current.y * 0.32;
+    const targetY = pointer.current.x * 0.55;
+    const targetZ = 0.12 - pointer.current.x * 0.08;
+    sun.current.rotation.x += (targetX - sun.current.rotation.x) * smoothing;
+    sun.current.rotation.y += (targetY - sun.current.rotation.y) * smoothing;
+    sun.current.rotation.z += (targetZ - sun.current.rotation.z) * smoothing;
   });
-  return <group ref={sun} position={[2.1, 4.1, -1.1]} rotation={[-0.16, 0, -0.12]}>
+  return <group ref={sun} position={[-2.1, 4.1, -1.1]} rotation={[-0.16, 0, 0.12]}>
     <mesh><sphereGeometry args={[0.68, 24, 16]} /><meshBasicMaterial color="#ffcf43" /></mesh>
     {Array.from({ length: 12 }, (_, i) => {
       const angle = i / 12 * Math.PI * 2;
