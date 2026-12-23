@@ -2,6 +2,8 @@ import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, type MouseEvent } from "react";
 import { Youtube } from "lucide-react";
 import { playRadio } from "../lib/radio";
+import { scrollToSection } from "../lib/section-transition";
+import { SectionTransitions } from "../components/SectionTransitions";
 import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
@@ -161,8 +163,8 @@ async function handleHeaderListen(event: MouseEvent<HTMLAnchorElement>) {
     started = false;
   }
   if (!started) {
-    window.location.hash = "#radio";
-    document.getElementById("radio")?.scrollIntoView();
+    window.history.pushState(null, "", "#radio");
+    void scrollToSection("#radio");
   }
 }
 
@@ -202,6 +204,7 @@ export function YoutubeChannels() {
 function Index() {
   return (
     <main className="isolate min-h-screen overflow-x-hidden bg-background text-foreground">
+      <SectionTransitions />
       <BeachBackdrop />
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
         <span className="font-display text-2xl">🌴 #GVP2027</span>
