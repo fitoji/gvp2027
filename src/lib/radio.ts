@@ -87,8 +87,8 @@ async function attachStream() {
   }
 }
 
-export async function playRadio() {
-  if (state.status === "loading") return;
+export async function playRadio(): Promise<boolean> {
+  if (state.status === "loading") return true;
   cancelled = false;
   const audio = getAudio();
   setState({ status: "loading", started: true, error: null });
@@ -96,18 +96,20 @@ export async function playRadio() {
     if (!audio.src && !hls) {
       await attachStream();
     }
-    if (cancelled) return;
+    if (cancelled) return false;
     await audio.play();
     if (cancelled) {
       audio.pause();
-      return;
+      return false;
     }
+    return true;
   } catch (err) {
-    if (cancelled) return;
+    if (cancelled) return false;
     setState({
       status: "error",
       error: err instanceof Error ? err.message : "No se pudo conectar a la radio.",
     });
+    return false;
   }
 }
 

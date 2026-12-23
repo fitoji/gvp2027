@@ -1,6 +1,7 @@
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, type MouseEvent } from "react";
 import { Youtube } from "lucide-react";
+import { playRadio } from "../lib/radio";
 import frasesRaw from "../data/frases.md.txt?raw";
 import { PwaInstallButton } from "../components/PwaInstallButton";
 import { BeachBackdrop } from "../components/BeachBackdrop";
@@ -135,6 +136,20 @@ export function ScheduleCards() {
   );
 }
 
+async function handleHeaderListen(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  let started = false;
+  try {
+    started = await playRadio();
+  } catch {
+    started = false;
+  }
+  if (!started) {
+    window.location.hash = "#radio";
+    document.getElementById("radio")?.scrollIntoView();
+  }
+}
+
 function Index() {
   return (
     <main className="isolate min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -146,6 +161,7 @@ function Index() {
           <PwaInstallButton />
           <a
             href="#radio"
+            onClick={handleHeaderListen}
             className="rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-sm text-primary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
           >
             ▶ Escuchar

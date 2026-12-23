@@ -118,4 +118,18 @@ describe("radio probes", () => {
     expect(result.current.status).toBe("error");
     expect(result.current.error).toBe("Se cayó la señal. Tocá play de nuevo.");
   });
+
+  it("P5 playRadio resolves true on success and false on failure", async () => {
+    canPlayNative = true;
+    const radio = await load();
+    const { result } = renderHook(() => radio.useRadio());
+
+    await expect(radio.playRadio()).resolves.toBe(true);
+    expect(result.current.status).toBe("playing");
+
+    audios[0]!.play = () => Promise.reject(new Error("autoplay blocked"));
+    await expect(radio.playRadio()).resolves.toBe(false);
+    expect(result.current.status).toBe("error");
+    expect(result.current.error).toBe("autoplay blocked");
+  });
 });
