@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FocusEvent } from "react";
 
 import {
   Carousel,
@@ -9,6 +9,9 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
+
+const AUTOPLAY_DELAY_MS = 5000;
+const X_CAPTURE_URL = "https://x.com/intent/post?text=%23gvp2027.dev.ar";
 
 const CAPTURES = [
   {
@@ -35,6 +38,10 @@ const CAPTURES = [
     src: "/screen_x/Screenshot_20261216-175152.webp",
     alt: "Grok describe el GVP2027 como la Gran Violadora Patriótica y menciona a Santiago Bausili y el BCRA.",
   },
+  {
+    src: "/screen_x/mercadolibre01.webp",
+    alt: "Captura de Mercado Libre: una olla de acero de 130 litros para cerveza artesanal y la consulta de si sirve para hervir un peronegro en polenta.",
+  },
 ] as const;
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -42,6 +49,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 export function ScreenshotCarousel() {
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (!api) {
@@ -59,6 +67,25 @@ export function ScreenshotCarousel() {
     };
   }, [api]);
 
+  useEffect(() => {
+    if (!api || paused) {
+      return;
+    }
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    // Restarts on every slide change so manual navigation gets a full interval.
+    const timer = window.setInterval(() => api.scrollNext(), AUTOPLAY_DELAY_MS);
+    return () => window.clearInterval(timer);
+  }, [api, paused, selected]);
+
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      setPaused(false);
+    }
+  };
+
   const total = CAPTURES.length;
 
   return (
@@ -69,9 +96,28 @@ export function ScreenshotCarousel() {
       <p className="mt-3 text-muted-foreground">
         Capturas del feed. Deslizá o usá las flechas, como en la vida real.
       </p>
+      <p className="mt-2 text-muted-foreground">
+        ¿Tenés otras capturas?{" "}
+        <a
+          href={X_CAPTURE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
+        >
+          Agregalas en 𝕏 con #gvp2027.dev.ar
+        </a>
+      </p>
 
       <div className="mx-auto mt-6 max-w-4xl rounded-3xl border-2 border-foreground bg-card p-4 shadow-brutal md:p-6">
-        <Carousel aria-label="Capturas de X" opts={{ loop: true }} setApi={setApi}>
+        <Carousel
+          aria-label="Capturas de X"
+          opts={{ loop: true }}
+          setApi={setApi}
+          onPointerEnter={() => setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={handleBlur}
+        >
           <div className="relative overflow-hidden rounded-2xl border-2 border-foreground bg-black">
             <CarouselContent className="-ml-0">
               {CAPTURES.map((capture, index) => (
