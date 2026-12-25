@@ -12,7 +12,7 @@ import { CAPTURES } from "@/lib/captures";
 import { cn } from "@/lib/utils";
 
 const AUTOPLAY_DELAY_MS = 5000;
-const X_CAPTURE_URL = "https://x.com/intent/post?text=%23gvp2027%20%23web";
+const X_CAPTURE_URL = "https://x.com/intent/post?text=%23gvp2027%20%23web%20%23gvp2027webcapturas";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 

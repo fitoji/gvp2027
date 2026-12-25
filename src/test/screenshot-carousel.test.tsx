@@ -54,7 +54,7 @@ describe("Screenshot carousel", () => {
     render(<ScreenshotCarousel />);
 
     const link = screen.getByRole("link", { name: /Agregalas en 𝕏 con #gvp2027 #web/i });
-    expect(link).toHaveAttribute("href", "https://x.com/intent/post?text=%23gvp2027%20%23web");
+    expect(link).toHaveAttribute("href", "https://x.com/intent/post?text=%23gvp2027%20%23web%20%23gvp2027webcapturas");
     expect(link).toHaveAttribute("target", "_blank");
   });
 
