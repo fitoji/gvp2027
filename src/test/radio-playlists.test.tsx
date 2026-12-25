@@ -9,6 +9,19 @@ const PLAYLIST_URLS = [
 ];
 
 describe("radio playlists", () => {
+  it("embeds the X live broadcast iframe before the playlists", () => {
+    const { container } = render(<RadioPlaylists />);
+
+    const grid = container.firstElementChild;
+    const iframe = grid?.querySelector("iframe");
+    expect(iframe).not.toBeNull();
+    expect(iframe?.getAttribute("src")).toBe("https://studio.x.com/embed/broadcast/2nQbgroOEpLPOp");
+    expect(iframe?.getAttribute("title")).toBeTruthy();
+    expect(iframe?.getAttribute("allow")).toContain("autoplay");
+    expect(iframe?.getAttribute("allowfullscreen")).not.toBeNull();
+    expect(grid?.firstElementChild?.contains(iframe!)).toBe(true);
+  });
+
   it("renders both X playlists side by side on desktop and stacked on mobile", () => {
     const { container } = render(<RadioPlaylists />);
 

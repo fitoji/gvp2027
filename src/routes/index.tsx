@@ -30,8 +30,10 @@ const ScreenshotCarousel = lazy(() =>
 // Link del post con la radio; el embed reproduce el post de X.
 const X_URL = "https://x.com/ThySerpent73/status/2132088361481384109";
 const X_PLAYLIST_URLS = [X_URL, "https://x.com/PugnaVT/status/2133785490927022417"];
-// Link del botón "Escuchanos en 𝕏": la transmisión en vivo.
-const X_BROADCAST_URL = "https://x.com/i/broadcasts/2nQbgroOEpLPOp";
+// Transmisión en vivo: el iframe usa el embed oficial de X Studio.
+const X_BROADCAST_ID = "2nQbgroOEpLPOp";
+const X_BROADCAST_URL = `https://x.com/i/broadcasts/${X_BROADCAST_ID}`;
+const X_BROADCAST_EMBED_URL = `https://studio.x.com/embed/broadcast/${X_BROADCAST_ID}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -145,6 +147,19 @@ export function XPostEmbed({ url = X_URL }: { url?: string }) {
 export function RadioPlaylists() {
   return (
     <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="aspect-video overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal md:col-span-2">
+        <LazyOnVisible className="h-full w-full" rootMargin="0px">
+          <iframe
+            className="h-full w-full"
+            src={X_BROADCAST_EMBED_URL}
+            title="GVP Radio en vivo en X"
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </LazyOnVisible>
+      </div>
       {X_PLAYLIST_URLS.map((url) => (
         <div
           key={url}
@@ -340,7 +355,7 @@ function Index() {
           Escuchá la <span className="text-secondary">radio</span>
         </h2>
         <p className="mt-3 text-muted-foreground">
-          Dos playlists directo de X. Dale play y subí el volumen.
+          El vivo y dos playlists directo de X. Dale play y subí el volumen.
         </p>
         <RadioPlaylists />
       </section>
