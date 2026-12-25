@@ -90,7 +90,7 @@ export function ScreenshotCarousel() {
           rel="noreferrer"
           className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
         >
-          Agregalas en 𝕏 con #gvp2027 #web
+          Agregalas en 𝕏 con #gvp2027 #web por #gvp2027webcapturas
         </a>
       </p>
 
