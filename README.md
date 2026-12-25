@@ -67,8 +67,11 @@ public/
 - **3D scene**: `src/components/Scenes.tsx` is loaded with `React.lazy` inside `<ClientOnly>`
   because three.js is browser-only. The diorama is independent of turntable/audio state; its
   first rendered frame marks its wrapper with `data-scene-ready` for browser verification.
-- **Radio stream**: the embed points to the X broadcast constant in `src/routes/index.tsx`;
-  the X widgets script is injected once and reused.
+- **Radio stream**: the live player embeds `https://studio.x.com/embed/broadcast/<id>`
+  (`X_BROADCAST_ID` in `src/routes/index.tsx`). The "Emisiones anteriores" list loads
+  `/api/radio`, a same-origin server route that proxies `https://gvprecords.com.ar/api/radio`
+  (the upstream API has no CORS headers); picking a replay swaps the iframe broadcast id.
+  The X widgets script is injected once and reused.
 - **Marquee copy**: add lines to `src/data/frases.md.txt`; numbering prefixes are stripped and
   `#` lines are ignored.
 

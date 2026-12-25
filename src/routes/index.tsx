@@ -2,6 +2,7 @@ import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Play, Youtube } from "lucide-react";
 import { playRadio } from "../lib/radio";
+import { parseRadioArchive, type RadioBroadcast } from "../lib/radio-archive";
 import { scrollToSection } from "../lib/section-transition";
 import { SectionTransitions } from "../components/SectionTransitions";
 import frasesRaw from "../data/frases.md.txt?raw";
@@ -33,7 +34,15 @@ const X_PLAYLIST_URLS = [X_URL, "https://x.com/PugnaVT/status/213378549092702241
 // Transmisión en vivo: el iframe usa el embed oficial de X Studio.
 const X_BROADCAST_ID = "2nQbgroOEpLPOp";
 const X_BROADCAST_URL = `https://x.com/i/broadcasts/${X_BROADCAST_ID}`;
-const X_BROADCAST_EMBED_URL = `https://studio.x.com/embed/broadcast/${X_BROADCAST_ID}`;
+const xBroadcastEmbedUrl = (id: string) => `https://studio.x.com/embed/broadcast/${id}`;
+const REPLAY_TIME_FORMAT = new Intl.DateTimeFormat("es-AR", {
+  day: "2-digit",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "America/Argentina/Buenos_Aires",
+});
+type ArchiveStatus = "loading" | "ready" | "error";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -145,20 +154,118 @@ export function XPostEmbed({ url = X_URL }: { url?: string }) {
 }
 
 export function RadioPlaylists() {
+  const [selectedId, setSelectedId] = useState(X_BROADCAST_ID);
+  const [replays, setReplays] = useState<RadioBroadcast[]>([]);
+  const [archiveStatus, setArchiveStatus] = useState<ArchiveStatus>("loading");
+  const playerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadArchive = async () => {
+      try {
+        const response = await fetch("/api/radio", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(12_000),
+        });
+        if (!response.ok) {
+          throw new Error(`Radio archive request failed: ${response.status}`);
+        }
+        const archive = parseRadioArchive(await response.json());
+        if (cancelled) return;
+        setReplays(archive.replays);
+        setArchiveStatus("ready");
+      } catch {
+        if (!cancelled) setArchiveStatus("error");
+      }
+    };
+
+    void loadArchive();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const selectedReplay = replays.find((replay) => replay.id === selectedId);
+  const iframeTitle = selectedReplay
+    ? `GVP Radio · ${selectedReplay.title}`
+    : "GVP Radio en vivo en X";
+
+  const playBroadcast = (id: string) => {
+    setSelectedId(id);
+    playerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+  };
+
   return (
     <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
-      <div className="aspect-video overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal md:col-span-2">
+      <div
+        ref={playerRef}
+        className="aspect-video overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal md:col-span-2"
+      >
         <LazyOnVisible className="h-full w-full" rootMargin="0px">
           <iframe
             className="h-full w-full"
-            src={X_BROADCAST_EMBED_URL}
-            title="GVP Radio en vivo en X"
+            src={xBroadcastEmbedUrl(selectedId)}
+            title={iframeTitle}
             loading="lazy"
             allow="autoplay; fullscreen; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
         </LazyOnVisible>
+      </div>
+      <div className="rounded-3xl border-2 border-foreground bg-card p-4 text-left shadow-brutal md:col-span-2 md:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="font-display text-2xl">Emisiones anteriores</h3>
+          {selectedId !== X_BROADCAST_ID && (
+            <button
+              type="button"
+              onClick={() => playBroadcast(X_BROADCAST_ID)}
+              className="rounded-full border-2 border-foreground bg-secondary px-4 py-1.5 font-display text-sm text-secondary-foreground shadow-brutal transition-transform duration-200 hover:scale-105 hover:brightness-110 active:scale-95"
+            >
+              Volver al vivo
+            </button>
+          )}
+        </div>
+        {archiveStatus === "loading" && (
+          <p className="mt-2 text-sm text-muted-foreground">Cargando emisiones…</p>
+        )}
+        {archiveStatus === "error" && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            No pudimos cargar las emisiones anteriores.
+          </p>
+        )}
+        {archiveStatus === "ready" && replays.length === 0 && (
+          <p className="mt-2 text-sm text-muted-foreground">Todavía no hay emisiones anteriores.</p>
+        )}
+        {replays.length > 0 && (
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {replays.map((replay) => {
+              const active = replay.id === selectedId;
+              return (
+                <li key={replay.id}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => playBroadcast(replay.id)}
+                    className={`flex h-full w-full flex-col items-start gap-1 rounded-2xl border-2 border-foreground px-4 py-3 text-left font-display text-sm shadow-brutal transition-transform duration-200 hover:scale-[1.02] hover:brightness-110 active:scale-95 ${
+                      active ? "bg-primary text-primary-foreground" : "bg-background"
+                    }`}
+                  >
+                    <span>{replay.title}</span>
+                    <span
+                      className={`text-xs font-normal ${
+                        active ? "text-primary-foreground/80" : "text-muted-foreground"
+                      }`}
+                    >
+                      {REPLAY_TIME_FORMAT.format(replay.start)}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
       {X_PLAYLIST_URLS.map((url) => (
         <div
@@ -355,7 +462,8 @@ function Index() {
           Escuchá la <span className="text-secondary">radio</span>
         </h2>
         <p className="mt-3 text-muted-foreground">
-          El vivo y dos playlists directo de X. Dale play y subí el volumen.
+          El vivo, las emisiones anteriores y dos playlists directo de X. Dale play y subí el
+          volumen.
         </p>
         <RadioPlaylists />
       </section>
