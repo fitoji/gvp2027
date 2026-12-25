@@ -37,6 +37,8 @@ const CAPTURE_ALTS = [
   "Meme de dos payasos verdes con la leyenda preparate para ser piolado y la respuesta de Grok.",
   "Grok describe el GVP2027 como la Gran Violadora Patriótica y menciona a Santiago Bausili y el BCRA.",
   "Captura de Mercado Libre: una olla de acero de 130 litros para cerveza artesanal y la consulta de si sirve para hervir un peronegro en polenta.",
+  "Post de Matías sobre #GVP2027: Milei, por orden de Santi Caputo, hierve en polenta a Pepe Rosemblat en un video de Gelatina.",
+  "Hilo humorístico sobre caer en una olla de polenta hirviendo, con Milei en Gelatina y la frase si decidís la informalidad no podés reclamar jubilación.",
 ];
 
 describe("Hero capture strip", () => {
@@ -48,26 +50,26 @@ describe("Hero capture strip", () => {
     expect(link).toHaveAttribute("href", "#capturas");
   });
 
-  it("shows the seven captures with their alt texts", () => {
+  it("shows the nine captures with their alt texts", () => {
     render(<HeroCaptureStrip />);
 
     const images = screen.getAllByRole("img");
-    expect(images).toHaveLength(7);
+    expect(images).toHaveLength(9);
     expect(images.map((image) => image.getAttribute("alt"))).toEqual(CAPTURE_ALTS);
   });
 
-  it("duplicates the seven captures for the loop, hidden from the accessibility tree", () => {
+  it("duplicates the nine captures for the loop, hidden from the accessibility tree", () => {
     const { container } = render(<HeroCaptureStrip />);
 
     const allImages = Array.from(container.querySelectorAll("img"));
-    expect(allImages).toHaveLength(14);
-    const duplicates = allImages.slice(7);
+    expect(allImages).toHaveLength(18);
+    const duplicates = allImages.slice(9);
     for (const duplicate of duplicates) {
       expect(duplicate).toHaveAttribute("alt", "");
       expect(duplicate.parentElement).toHaveAttribute("aria-hidden", "true");
       expect(duplicate.parentElement).toHaveClass("motion-reduce:hidden");
     }
-    expect(allImages.slice(0, 7).map((image) => image.getAttribute("src"))).toEqual(
+    expect(allImages.slice(0, 9).map((image) => image.getAttribute("src"))).toEqual(
       duplicates.map((image) => image.getAttribute("src")),
     );
   });

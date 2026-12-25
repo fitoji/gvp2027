@@ -27,4 +27,12 @@ export const CAPTURES = [
     src: "/screen_x/mercadolibre01.webp",
     alt: "Captura de Mercado Libre: una olla de acero de 130 litros para cerveza artesanal y la consulta de si sirve para hervir un peronegro en polenta.",
   },
+  {
+    src: "/screen_x/gelatina.webp",
+    alt: "Post de Matías sobre #GVP2027: Milei, por orden de Santi Caputo, hierve en polenta a Pepe Rosemblat en un video de Gelatina.",
+  },
+  {
+    src: "/screen_x/Gela02.webp",
+    alt: "Hilo humorístico sobre caer en una olla de polenta hirviendo, con Milei en Gelatina y la frase si decidís la informalidad no podés reclamar jubilación.",
+  },
 ] as const;

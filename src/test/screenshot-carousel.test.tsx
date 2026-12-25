@@ -19,15 +19,15 @@ afterEach(() => {
 });
 
 describe("Screenshot carousel", () => {
-  it("exposes the seven captures as labeled slides with accessible controls", () => {
+  it("exposes the nine captures as labeled slides with accessible controls", () => {
     render(<ScreenshotCarousel />);
 
     expect(screen.getByRole("region", { name: "Capturas de X" })).toBeInTheDocument();
-    expect(screen.getAllByRole("group", { name: /de 7$/ })).toHaveLength(7);
-    expect(screen.getAllByRole("img")).toHaveLength(7);
+    expect(screen.getAllByRole("group", { name: /de 9$/ })).toHaveLength(9);
+    expect(screen.getAllByRole("img")).toHaveLength(9);
     expect(screen.getByRole("button", { name: "Captura anterior" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Captura siguiente" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Ir a la captura/ })).toHaveLength(7);
+    expect(screen.getAllByRole("button", { name: /Ir a la captura/ })).toHaveLength(9);
   });
 
   it("includes the Mercado Libre capture", () => {
@@ -35,6 +35,19 @@ describe("Screenshot carousel", () => {
 
     const capture = screen.getByAltText(/Mercado Libre/i);
     expect(capture).toHaveAttribute("src", "/screen_x/mercadolibre01.webp");
+  });
+
+  it("includes the Gelatina captures", () => {
+    render(<ScreenshotCarousel />);
+
+    expect(screen.getByAltText(/Milei, por orden de Santi Caputo/i)).toHaveAttribute(
+      "src",
+      "/screen_x/gelatina.webp",
+    );
+    expect(screen.getByAltText(/Hilo humorístico/i)).toHaveAttribute(
+      "src",
+      "/screen_x/Gela02.webp",
+    );
   });
 
   it("invites visitors to post more captures on X with the hashtag", () => {
@@ -48,24 +61,24 @@ describe("Screenshot carousel", () => {
   it("starts on capture one and advances with the next control", async () => {
     render(<ScreenshotCarousel />);
 
-    expect(screen.getByText("01 / 07")).toBeInTheDocument();
+    expect(screen.getByText("01 / 09")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Captura siguiente" }));
 
-    expect(await screen.findByText("02 / 07")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Captura 2 de 7");
+    expect(await screen.findByText("02 / 09")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Captura 2 de 9");
   });
 
   it("advances automatically to the next capture", async () => {
     vi.useFakeTimers();
     render(<ScreenshotCarousel />);
 
-    expect(screen.getByText("01 / 07")).toBeInTheDocument();
+    expect(screen.getByText("01 / 09")).toBeInTheDocument();
     await act(async () => {
       vi.advanceTimersByTime(5000);
     });
     vi.useRealTimers();
 
-    expect(await screen.findByText("02 / 07")).toBeInTheDocument();
+    expect(await screen.findByText("02 / 09")).toBeInTheDocument();
   });
 
   it("pauses automatic advance while the pointer is over the carousel", async () => {
@@ -77,7 +90,7 @@ describe("Screenshot carousel", () => {
     await act(async () => {
       vi.advanceTimersByTime(10000);
     });
-    expect(screen.getByText("01 / 07")).toBeInTheDocument();
+    expect(screen.getByText("01 / 09")).toBeInTheDocument();
 
     fireEvent.pointerOut(region);
     await act(async () => {
@@ -85,7 +98,7 @@ describe("Screenshot carousel", () => {
     });
     vi.useRealTimers();
 
-    expect(await screen.findByText("02 / 07")).toBeInTheDocument();
+    expect(await screen.findByText("02 / 09")).toBeInTheDocument();
   });
 
   it("lazy loads every capture image", () => {
@@ -123,11 +136,11 @@ describe("Screenshot carousel", () => {
           {} as IntersectionObserver,
         );
       });
-      expect(screen.getByText("01 / 07")).toBeInTheDocument();
+      expect(screen.getByText("01 / 09")).toBeInTheDocument();
       await act(async () => {
         vi.advanceTimersByTime(10000);
       });
-      expect(screen.getByText("01 / 07")).toBeInTheDocument();
+      expect(screen.getByText("01 / 09")).toBeInTheDocument();
 
       await act(async () => {
         callback(
@@ -140,7 +153,7 @@ describe("Screenshot carousel", () => {
       });
       vi.useRealTimers();
 
-      expect(await screen.findByText("02 / 07")).toBeInTheDocument();
+      expect(await screen.findByText("02 / 09")).toBeInTheDocument();
     } finally {
       globalThis.IntersectionObserver = originalObserver;
     }
@@ -164,6 +177,6 @@ describe("Screenshot carousel", () => {
       vi.advanceTimersByTime(10000);
     });
 
-    expect(screen.getByText("01 / 07")).toBeInTheDocument();
+    expect(screen.getByText("01 / 09")).toBeInTheDocument();
   });
 });
