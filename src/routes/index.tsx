@@ -208,7 +208,7 @@ export function RadioPlaylists() {
             src={xBroadcastEmbedUrl(selectedId)}
             title={iframeTitle}
             loading="lazy"
-            allow="autoplay; fullscreen; picture-in-picture"
+            allow="autoplay; muted; fullscreen; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
