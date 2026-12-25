@@ -1,4 +1,4 @@
-const CACHE_NAME = "gvp2027-shell-v1";
+const CACHE_NAME = "gvp2027-shell-v2";
 
 const SHELL = [
   "/",
@@ -6,7 +6,9 @@ const SHELL = [
   "/icon-192.png",
   "/icon-512.png",
   "/apple-touch-icon.png",
-  "/favicon.svg",
+  "/favicon.svg?v=2",
+  "/favicon.ico",
+  "/favicon-32x32.png",
 ];
 
 function cacheThenReturn(request, response) {

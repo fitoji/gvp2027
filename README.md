@@ -54,8 +54,8 @@ public/
   robots.txt            Crawl rules + Sitemap/Host
   sitemap.xml           Single-URL sitemap for the home page
   og-image.png          1200x630 Open Graph / Twitter card image
-  apple-touch-icon.png  180x180 touch icon
-  favicon.svg
+  apple-touch-icon.png  180x180 touch icon (island artwork)
+  favicon.svg / favicon.ico / favicon-16x16.png / favicon-32x32.png  island artwork favicons
   fonts/                self-hosted brand fonts (woff2), preloaded in __root.tsx
 ```
 

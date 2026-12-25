@@ -31,6 +31,16 @@ describe("PWA installability", () => {
     }
   });
 
+  it("uses the island artwork for every favicon format", () => {
+    for (const file of ["favicon.svg", "favicon.ico", "favicon-16x16.png", "favicon-32x32.png"]) {
+      expect(existsSync(publicFile(file))).toBe(true);
+    }
+
+    const svg = readPublic("favicon.svg");
+    expect(svg).not.toContain("<text");
+    expect(svg).toContain("data:image/png;base64,");
+  });
+
   it("registers a same-origin-only service worker with a fetch handler", () => {
     const sw = readPublic("sw.js");
 
