@@ -13,7 +13,8 @@ describe("PWA installability", () => {
     expect(manifest.short_name).toBeTruthy();
     expect(manifest.start_url).toBe("/");
     expect(manifest.display).toBe("standalone");
-    expect(manifest.theme_color).toBe("#140725");
+    expect(manifest.theme_color).toBe("#11022b");
+    expect(manifest.background_color).toBe("#11022b");
   });
 
   it("ships 192/512 icons plus a maskable variant, all present on disk", () => {
@@ -46,5 +47,23 @@ describe("PWA installability", () => {
 
     expect(sw).toContain('addEventListener("fetch"');
     expect(sw).toContain("url.origin !== self.location.origin");
+  });
+
+  it("never caches API routes, range requests or live media in the service worker", () => {
+    const sw = readPublic("sw.js");
+
+    expect(sw).toContain('url.pathname.startsWith("/api/")');
+    expect(sw).toContain('request.headers.has("range")');
+    expect(sw).toContain('request.destination === "audio"');
+    expect(sw).toContain('request.destination === "video"');
+    expect(sw).toContain('caches.match("/")');
+  });
+
+  it("paints the iOS safe areas and captures the install prompt before hydration", () => {
+    const root = readFileSync(path.resolve(process.cwd(), "src/routes/__root.tsx"), "utf8");
+
+    expect(root).toContain("viewport-fit=cover");
+    expect(root).toContain("beforeinstallprompt");
+    expect(root).toContain("#fbf5df");
   });
 });

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { syncThemeColor } from "../lib/theme";
+
 export const THEME_STORAGE_KEY = "gvp2027-theme";
 
 type Theme = "classic" | "vice";
@@ -11,6 +13,7 @@ function applyTheme(theme: Theme) {
   const root = document.documentElement.classList;
   root.toggle(VICE_CLASS, theme === "vice");
   root.toggle(CLASSIC_CLASS, theme === "classic");
+  syncThemeColor(theme);
 }
 
 const OPTIONS: Array<{ value: Theme; icon: string; name: string; hint: string }> = [

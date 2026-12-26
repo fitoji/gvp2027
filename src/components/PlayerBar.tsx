@@ -12,7 +12,7 @@ export function PlayerBar() {
   const loading = status === "loading";
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-foreground bg-card text-card-foreground">
+    <div className="player-bar fixed inset-x-0 bottom-0 z-50 border-t-2 border-foreground bg-card text-card-foreground">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-3">
         <button
           type="button"

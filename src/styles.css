@@ -175,6 +175,22 @@
 }
 
 /*
+ * iOS standalone with the black-translucent status bar: keep the header clear of the notch,
+ * the player bar clear of the home indicator, and leave room for both in the page content.
+ */
+.site-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+.player-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-content {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+/*
  * The sticky header changes height on scroll. Disable scroll anchoring so the browser
  * does not fight that height transition with scroll jumps near the top, which made the
  * header oscillate between states.

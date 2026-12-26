@@ -83,7 +83,7 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: DEFAULT_TITLE },
       { name: "description", content: DEFAULT_DESCRIPTION },
       { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -160,7 +160,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("gvp2027-theme")==="classic"){document.documentElement.classList.remove("vice");document.documentElement.classList.add("classic")}}catch(e){}',
+              'try{if(localStorage.getItem("gvp2027-theme")==="classic"){document.documentElement.classList.remove("vice");document.documentElement.classList.add("classic");var m=document.querySelector(\'meta[name="theme-color"]\');if(m)m.setAttribute("content","#fbf5df")}}catch(e){}' +
+              'window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__gvpInstallPrompt=e;try{window.dispatchEvent(new Event("gvp-install-prompt"))}catch(err){}});',
           }}
         />
       </head>
@@ -179,7 +180,7 @@ function RootComponent() {
   return (
     <>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="pb-20">
+      <div className="app-content">
         <Outlet />
       </div>
       <PlayerBar />
