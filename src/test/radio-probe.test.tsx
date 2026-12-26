@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 let canPlayNative = false;
 let playGate: Promise<void> | null = null;
 let audios: FakeAudio[] = [];
+let failingSrcs = new Set<string>();
 
 class FakeAudio extends EventTarget {
   attempted: string[] = [];
@@ -33,7 +34,7 @@ class FakeAudio extends EventTarget {
   load() {}
   async play() {
     this.playCalls++;
-    if (this.src.includes("bad")) throw new Error("bad source");
+    if (this.src.includes("bad") || failingSrcs.has(this.src)) throw new Error("bad source");
     if (playGate) await playGate;
     this.dispatchEvent(new Event("playing"));
   }
@@ -63,6 +64,7 @@ async function load() {
   audios = [];
   canPlayNative = false;
   playGate = null;
+  failingSrcs = new Set();
   return await import("../lib/radio");
 }
 
@@ -181,5 +183,37 @@ describe("radio probes", () => {
     await expect(radio.playRadio()).resolves.toBe(false);
     expect(result.current.status).toBe("error");
     expect(result.current.error).toBe("autoplay blocked");
+  });
+
+  it("P9 tries the PugnaVT card stream first, then the configured fallback chain", async () => {
+    const { buildStreamUrls } = await load();
+
+    expect(buildStreamUrls("https://a.test,https://b.test")).toEqual([
+      "/api/radio-stream",
+      "https://a.test",
+      "https://b.test",
+    ]);
+    expect(buildStreamUrls(undefined)).toEqual([
+      "/api/radio-stream",
+      "https://hwdyqwtbrixymenbhaga.supabase.co/functions/v1/radio-proxy",
+    ]);
+  });
+
+  it("P10 default playRadio starts with the PugnaVT card stream", async () => {
+    const radio = await load();
+    canPlayNative = true;
+
+    await expect(radio.playRadio()).resolves.toBe(true);
+    expect(audios[0]!.attempted).toEqual(["/api/radio-stream"]);
+  });
+
+  it("P11 falls back to the current stream when the PugnaVT card stream fails", async () => {
+    const radio = await load();
+    canPlayNative = true;
+    failingSrcs.add("/api/radio-stream");
+
+    await expect(radio.playRadio()).resolves.toBe(true);
+    expect(audios[0]!.attempted[0]).toBe("/api/radio-stream");
+    expect(audios[0]!.attempted.length).toBeGreaterThan(1);
   });
 });

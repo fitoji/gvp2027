@@ -21,8 +21,16 @@ export function parseStreamUrls(raw: string | undefined): string[] {
 }
 
 const env = (import.meta as { env?: Record<string, string | undefined> }).env;
+// Primero la transmisión que muestra el card de PugnaVT (proxy same-origin);
+// si falla sigue la lista configurada, cuyo fallback es la emisión previa.
+const PUGNAVT_CARD_STREAM_URL = "/api/radio-stream";
+export function buildStreamUrls(raw: string | undefined): string[] {
+  return [PUGNAVT_CARD_STREAM_URL, ...parseStreamUrls(raw)];
+}
 // Comma-separated list, tried in order; the first URL that starts playing wins.
-const STREAM_URLS = parseStreamUrls(env?.["VITE_RADIO_STREAM_URLS"] ?? env?.["VITE_RADIO_STREAM_URL"]);
+const STREAM_URLS = buildStreamUrls(
+  env?.["VITE_RADIO_STREAM_URLS"] ?? env?.["VITE_RADIO_STREAM_URL"],
+);
 
 let state: RadioState = {
   status: "idle",

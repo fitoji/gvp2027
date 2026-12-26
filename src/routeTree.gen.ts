@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiRadioRouteImport } from './routes/api/radio'
+import { Route as ApiRadioStreamRouteImport } from './routes/api/radio-stream'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ApiRadioRoute = ApiRadioRouteImport.update({
   path: '/api/radio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRadioStreamRoute = ApiRadioStreamRouteImport.update({
+  id: '/api/radio-stream',
+  path: '/api/radio-stream',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/radio': typeof ApiRadioRoute
+  '/api/radio-stream': typeof ApiRadioStreamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/radio': typeof ApiRadioRoute
+  '/api/radio-stream': typeof ApiRadioStreamRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/radio': typeof ApiRadioRoute
+  '/api/radio-stream': typeof ApiRadioStreamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/radio'
+  fullPaths: '/' | '/api/radio' | '/api/radio-stream'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/radio'
-  id: '__root__' | '/' | '/api/radio'
+  to: '/' | '/api/radio' | '/api/radio-stream'
+  id: '__root__' | '/' | '/api/radio' | '/api/radio-stream'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiRadioRoute: typeof ApiRadioRoute
+  ApiRadioStreamRoute: typeof ApiRadioStreamRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiRadioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/radio-stream': {
+      id: '/api/radio-stream'
+      path: '/api/radio-stream'
+      fullPath: '/api/radio-stream'
+      preLoaderRoute: typeof ApiRadioStreamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiRadioRoute: ApiRadioRoute,
+  ApiRadioStreamRoute: ApiRadioStreamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
