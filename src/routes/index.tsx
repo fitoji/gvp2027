@@ -283,50 +283,6 @@ export function RadioPlaylists() {
   );
 }
 
-export function ScheduleCards() {
-  return (
-    <section className="mx-auto grid max-w-7xl gap-5 px-5 py-14 md:grid-cols-3">
-      {[
-        {
-          icon: "☕",
-          title: "Buen día gordos #GVP",
-          slot: "Todas las mañanas",
-          description: "Arrancá el día cargando con los clásicos.",
-          badge: "bg-primary text-primary-foreground",
-        },
-        {
-          icon: "🌞",
-          title: "Tardes Pioladoras",
-          slot: "De 14 a 18",
-          description: "Hits, humor y nada de productividad.",
-          badge: "bg-accent text-accent-foreground",
-        },
-        {
-          icon: "🌙",
-          title: "Modo Espiral",
-          slot: "Después de las 00",
-          description: "Para los insomnes del archipiélago.",
-          badge: "bg-secondary text-secondary-foreground",
-        },
-      ].map(({ icon, title, slot, description, badge }) => (
-        <div
-          key={title}
-          className="rounded-3xl border-2 border-foreground bg-card p-6 shadow-brutal odd:rotate-1 even:-rotate-1"
-        >
-          <div
-            className={`mb-5 grid h-14 w-14 place-items-center rounded-2xl border-2 border-foreground text-3xl shadow-brutal ${badge}`}
-          >
-            {icon}
-          </div>
-          <h3 className="font-display text-2xl">{title}</h3>
-          <p className="mt-1 font-display text-sm text-primary">{slot}</p>
-          <p className="mt-2 text-muted-foreground">{description}</p>
-        </div>
-      ))}
-    </section>
-  );
-}
-
 async function handleHeaderListen(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();
   let started = false;
@@ -494,8 +450,6 @@ function Index() {
           </Suspense>
         </LazyOnVisible>
       </div>
-
-      <ScheduleCards />
 
       <footer className="border-t-2 border-foreground px-5 py-8 text-center text-sm text-muted-foreground">
         <p>🏝️</p>
