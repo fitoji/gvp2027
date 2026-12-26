@@ -75,7 +75,7 @@ export function ScreenshotCarousel() {
   const total = CAPTURES.length;
 
   return (
-    <section ref={sectionRef} className="mx-auto max-w-6xl px-5 py-10 text-center">
+    <section ref={sectionRef} className="mx-auto max-w-7xl px-5 py-10 text-center">
       <h2 className="font-display text-4xl md:text-6xl">
         Lo que pasó en <span className="text-primary">𝕏</span>
       </h2>

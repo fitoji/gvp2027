@@ -197,7 +197,7 @@ export function RadioPlaylists() {
   };
 
   return (
-    <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="mx-auto mt-6 grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2">
       <div
         ref={playerRef}
         className="aspect-video overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-brutal md:col-span-2"
@@ -285,7 +285,7 @@ export function RadioPlaylists() {
 
 export function ScheduleCards() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-3">
+    <section className="mx-auto grid max-w-7xl gap-5 px-5 py-14 md:grid-cols-3">
       {[
         {
           icon: "☕",
@@ -354,7 +354,7 @@ const YOUTUBE_CHANNELS = [
 
 export function YoutubeChannels() {
   return (
-    <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="mx-auto mt-6 grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2">
       {YOUTUBE_CHANNELS.map(({ title, playlistId }) => (
         <div
           key={playlistId}
@@ -392,7 +392,7 @@ function Index() {
       <SectionTransitions />
       <BeachBackdrop />
       <header className={`site-header sticky top-0 z-40 ${scrolled ? "is-scrolled" : ""}`}>
-        <div className="site-header-inner mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
+        <div className="site-header-inner mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-5">
           <span className="site-logo font-display text-xl sm:text-2xl">🏝️ #GVP2027</span>
           <div className="site-header-actions flex flex-wrap items-center justify-end gap-2">
             <ThemeSelector />
@@ -409,19 +409,19 @@ function Index() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-6 px-5 pt-4 md:grid-cols-2 xl:grid-cols-[384px_420px_320px]">
+      <section className="mx-auto grid max-w-7xl items-center gap-6 px-5 pt-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_420px_260px]">
         <div>
           <LiveBadge />
           <h1 className="mt-4 font-display text-6xl leading-[0.9] md:text-8xl xl:text-6xl">
             LA RADIO <span className="whitespace-nowrap text-primary">DE LA</span> PIOLACIÓN
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
-            #GVP2027 es la radio online más argentina del mundo. Temazos, opiniones que no
-            consultamos con nadie y cero seriedad. Si te ofendiste, subile el volumen.
-          </p>
-          <p className="mt-4 max-w-md text-base text-muted-foreground">
-            #GVP2027 es un hashtag viral de la política argentina, sobre todo en X, impulsado por
-            sectores libertarios y seguidores de Javier Milei.
+            #GVP2027 🏝️ es la Gran Victoria (o Violadera) Patriótica: meme y movimiento online ultra
+            antiperonista fundado por argenzambio de cara a las elecciones argentinas de octubre
+            2027. No es partido ni estructura formal. Es la anticipación celebratoria y agresiva de
+            una derrota total del kirchnerismo/peronismo ("piolar a los peronegros"). Tono
+            patriótico sin filtro, realizado por orden de Caputo. En X es fiesta de victoria
+            anticipada.
           </p>
           <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
@@ -457,7 +457,7 @@ function Index() {
         <HeroCaptureStrip className="hidden sm:block md:col-start-2 xl:col-start-3 xl:-ml-15" />
       </section>
 
-      <section id="radio" className="mx-auto max-w-6xl px-5 py-10 text-center">
+      <section id="radio" className="mx-auto max-w-7xl px-5 py-10 text-center">
         <h2 className="font-display text-4xl md:text-6xl">
           Escuchá la <span className="text-secondary">radio</span>
         </h2>
@@ -477,7 +477,7 @@ function Index() {
         />
       </div>
 
-      <section id="canales" className="mx-auto max-w-6xl px-5 py-10 text-center">
+      <section id="canales" className="mx-auto max-w-7xl px-5 py-10 text-center">
         <h2 className="font-display text-4xl md:text-6xl">
           Mirá los <span className="text-primary">canales</span>
         </h2>

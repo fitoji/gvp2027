@@ -13,7 +13,7 @@ export function PlayerBar() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-foreground bg-card text-card-foreground">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-5 py-3">
         <button
           type="button"
           onClick={() => (playing || loading ? pauseRadio() : playRadio())}
